@@ -410,13 +410,16 @@ async function madeUp(quiet) {
   return start([{ name: 'made_up_chart.csv', bytes: new Uint8Array(await answer.arrayBuffer()) }], true, quiet);
 }
 $('example').onclick = () => madeUp(false);
+/** Several files are counted together. */
+const candles = (one) => one.charts.reduce((sum, x) => sum + Number(x[0].replace(/,/g, '')), 0);
+
 /** What the saved picture says. It is often seen without the page around it. web/picture.js draws it. */
 function picture(one) {
   const words = T.share;
   const rows = one.result.rows.map((r) => ({ ...r, name: words.rules[r.key], verdict: r.verdict === 'too few' ? 'too few cases' : r.verdict }));
   const count = (verdict) => rows.filter((r) => r.verdict === verdict).length;
   const [more, less, judged] = [count('ABOVE'), count('BELOW'), rows.length - count('too few cases')];
-  const n = number(one.charts.reduce((sum, x) => sum + Number(x[0].replace(/,/g, '')), 0)); // several files are counted together
+  const n = number(candles(one));
   const days = one.charts.flatMap((x) => x.slice(-2)).sort();
   const [from, until] = [days[0], days[days.length - 1]];
   const rare = standsOut(more + less, one.result.as_many);
@@ -498,7 +501,7 @@ async function showRule(run) {
     if (run.found.peeking) r.row.verdict = 'invalid';
     const verdict = r.row.verdict;
     if (run.found.peeking) box.append(el('h3', 'error', T.peeking), el('p', '', T.peekingNote));
-    else box.append(el('h3', '', final ? T.mine[verdict] : T.early), el('p', '', final ? T.mineNote[verdict] : fill(T.earlyNote, { n: number(n) })));
+    else box.append(el('h3', '', final ? T.mine[verdict] : T.early), el('p', '', final ? fill(T.mineNote[verdict], { m: number(1000 * Math.ceil((30 / r.row.n) * candles(run.chart) / 1000)) }) : fill(T.earlyNote, { n: number(n) })));
     if (final && run.chart.tried.size > 1) box.append(el('p', '', fill(T.tried, { k: run.chart.tried.size, p: Math.round(100 * (1 - 0.975 ** run.chart.tried.size)) })));
     if (run.chart.example) box.append(el('p', '', T.made));
     const rows = table([r.row], true);

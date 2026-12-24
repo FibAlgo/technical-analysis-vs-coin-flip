@@ -122,9 +122,11 @@ with sync_playwright() as p:
                          ('def rule(price):\n    while True:\n        pass', 'more than 30 seconds')):
         said = count_rule(page, code)
         assert wanted in said, (code, said)
+    said = count_rule(page, 'def rule(price):\n    return [(i, 1) for i in (500, 1000, 1500) if i < len(price)]')
+    assert said.startswith('3 signals') and 'about 30,000 candles' in page.text_content('#ruleResult'), said
     said = count_rule(page, 'AHEAD = 3\n\ndef rule(price):\n    return [(i, 1) for i in range(len(price) - 1) if price[i + 1] > price[i]]')
     assert said.startswith('CAREFUL') and '3 candles later' in said and 'Careful' in page.text_content('#ruleResult'), said
-    assert 'You have tried 2 rules' in page.text_content('#ruleResult') and 'means nothing' in page.text_content('#ruleResult .rows')
+    assert 'You have tried 3 rules' in page.text_content('#ruleResult') and 'means nothing' in page.text_content('#ruleResult .rows')
     shot(page, 'rule-peeking')
     clean(problems, asked)
     page.close()
