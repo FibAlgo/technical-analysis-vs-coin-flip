@@ -7,7 +7,7 @@
 **每条规则都配了随机对照组：** 只由运气决定涨跌的假行情。用美联储公布的每日汇率回测，先看三个结果：
 
 - **小型 AI 模型在见过的数据上猜对了 66.5%，换成没见过的数据就只有 50.3%。** 纯靠运气，没见过的数据是 49.7% 至 50.4%。
-- **RSI 发出 2,937 次信号，20 个交易日后，方向猜对了 48.6%。** 同样多的信号，纯靠运气是 47.0% 至 53.2%。
+- **RSI 发出 2,937 次信号，20 个交易日后，方向猜对了 48.6%。** 随机行情里，同一条规则是 47.0% 至 53.2%。
 - **大波动会扎堆，方向却不一定相同。** 当天波动幅度排在过去 250 天的前 10% 时，次日也出现大波动的比例是 16.6%（打乱顺序后为 10.0%），涨跌方向相同的比例是 49.9%。
 
 **想测自己的规则？** [`your_rule.py`](#检验你自己的规则) 会用同样的方法把它和运气比一比：可以用这些汇率，也可以用你从 TradingView 或 MetaTrader 5 导出的 K 线。
@@ -59,17 +59,18 @@ def rule(price):
 python your_rule.py chart.csv
 ```
 
-同样的 RSI 规则，换成 TradingView 导出的 OANDA:XAUUSD 日线（3,482 根 K 线），结果是：
+可以先用 [`examples/`](examples) 里的两个文件试跑。它们是随机生成的，本来就没有规律：
 
 ```
-OANDA_XAUUSD, 1D.csv: 3,482 candles from 2008-05-29 to 2021-11-04. The price rose 105.1%.
-103 signals. 20 candles later 53.4% of them were right.
-In 95% of 1,000 coin-flip markets with the same trend the same rule was right 38.0% to 62.1% of the time.
+$ python your_rule.py examples/random_tradingview.csv
+random_tradingview.csv: 3,000 candles from 2026-01-05 to 2026-06-26. The price rose 1.5%.
+79 signals. 20 candles later 46.8% of them were right.
+In 95% of 1,000 coin-flip markets with the same trend the same rule was right 37.2% to 64.4% of the time.
 Inside that range: this cannot be told apart from luck.
 ```
 
-- **这段时间金价翻了一倍，对照用的假行情也保留了同样的涨势。** 不保留的话，只要行情一路上涨，几乎任何做多的规则都会显得很准。我们用 160 个虚构行情试过，里面只有稳定的涨势和随机波动：对照不带涨势时，“突破 20 根 K 线的高点就做多”在 67 个行情里看起来胜过运气；带上涨势之后，只剩 3 个（[`tests/trend_check.py`](tests/trend_check.py)）。
-- **信号少，范围就宽。** 只有 103 次信号时，38% 到 62% 之间都可能只是运气。最少 300 根 K 线才能运行，建议 3,000 根以上；前 250 根只用来预热，不计入统计。
+- **对照用的随机行情会保留你这张图原有的涨跌趋势。** 不保留的话，只要行情一路上涨，几乎任何做多的规则都会显得很准。我们用 160 个虚构行情试过，里面只有稳定的涨势和随机波动：对照不带涨势时，“突破 20 根 K 线的高点就做多”在 67 个行情里看起来胜过运气；带上涨势之后，只剩 3 个（[`tests/trend_check.py`](tests/trend_check.py)）。
+- **信号少，范围就宽。** 只有 79 次信号时，37% 到 64% 之间都可能只是运气。最少 300 根 K 线才能运行，建议 3,000 根以上；前 250 根只用来预热，不计入统计。
 - **规则要用最高价和最低价？** 写成 `def rule(price, high, low)`。
 - **几个文件可以合在一起统计：** `python your_rule.py gold.csv silver.csv`
 - **请用普通 K 线，** 不要用平均 K 线（Heikin Ashi）或砖形图（Renko），那些价格并不是真实的成交价。

@@ -7,7 +7,7 @@
 Popular trading ideas, each next to a control group: made-up markets where only luck decides. Three results from the Federal Reserve’s daily exchange rates:
 
 - **A small AI model got 66.5% right on days it had seen, but 50.3% on new days.** Pure luck gives 49.7% to 50.4% there.
-- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). With that many signals, pure luck gives 47.0% to 53.2%.
+- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). On made-up markets, the same rule was right 47.0% to 53.2% of the time.
 - **Big moves clustered, but direction didn’t.** After a move in the top 10% of the past 250 days, the next day was also that big 16.6% of the time (shuffled: 10.0%). It went the same way 49.9% of the time.
 
 **Have a rule of your own?** [`your_rule.py`](#test-your-own-rule) compares it with luck in the same way, on these rates or on a chart you export from TradingView or MetaTrader 5.
@@ -59,17 +59,18 @@ It warns you if your rule looks at prices from after the signal.
 python your_rule.py chart.csv
 ```
 
-The same RSI rule on a TradingView file with 3,482 daily candles of OANDA:XAUUSD:
+You can try it with the two files in [`examples/`](examples). A random number generator made them, so there is nothing to find in them:
 
 ```
-OANDA_XAUUSD, 1D.csv: 3,482 candles from 2008-05-29 to 2021-11-04. The price rose 105.1%.
-103 signals. 20 candles later 53.4% of them were right.
-In 95% of 1,000 coin-flip markets with the same trend the same rule was right 38.0% to 62.1% of the time.
+$ python your_rule.py examples/random_tradingview.csv
+random_tradingview.csv: 3,000 candles from 2026-01-05 to 2026-06-26. The price rose 1.5%.
+79 signals. 20 candles later 46.8% of them were right.
+In 95% of 1,000 coin-flip markets with the same trend the same rule was right 37.2% to 64.4% of the time.
 Inside that range: this cannot be told apart from luck.
 ```
 
-- **Gold doubled in that time, and the coin-flip markets keep that trend.** Without it, almost any rule that buys looks clever on a chart that went up. We tried it on 160 made-up charts with a steady rise and nothing else but luck: compared with a plain coin, buying every 20-candle breakout looked better than luck in 67 of them. With the trend kept, in 3 ([`tests/trend_check.py`](tests/trend_check.py)).
-- **Few signals, wide range.** With 103 signals, anything from 38% to 62% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up.
+- **The coin-flip markets keep the trend of your chart.** Without it, almost any rule that buys looks clever on a chart that went up. We tried it on 160 made-up charts with a steady rise and nothing else but luck: compared with a plain coin, buying every 20-candle breakout looked better than luck in 67 of them. With the trend kept, in 3 ([`tests/trend_check.py`](tests/trend_check.py)).
+- **Few signals, wide range.** With 79 signals, anything from 37% to 64% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up.
 - **Does your rule need highs and lows?** Write `def rule(price, high, low)`.
 - **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`
 - **Use normal candles,** not Heikin Ashi or Renko. Nobody traded at those prices.
