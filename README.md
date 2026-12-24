@@ -6,7 +6,7 @@
 
 Does RSI call the direction better than a coin? Do candlestick patterns, chart patterns, a small machine learning model?
 
-Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar (17 in study 5), going back to 1974, up to 18 December 2026. Then it repeats the count in 200 to 2,000 markets made by chance. In studies 1 to 4 a coin decides the direction of every day, in studies 5 and 6 the order is shuffled. If the real result lies inside the range that chance reaches, it can't be told apart from luck.
+Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar (17 in study 5), going back to 1974, up to 18 December 2026. Then it repeats the count in 200 to 2,000 markets made by chance. In studies 5 and 6 the order is shuffled, in all others a coin decides the direction of every day. If the real result lies inside the range that chance reaches, it can't be told apart from luck.
 
 <img src="charts/overview.svg" width="720" alt="How often nine calls about direction were right, next to the range of coin-flip markets. All nine lie inside the range.">
 
@@ -42,7 +42,7 @@ def rule(price):
 
 It warns you if your rule looks at rates from after the signal.
 
-## The six studies
+## The seven studies
 
 ### 1. How often is a small AI model right on days it hasn't seen?
 
@@ -97,6 +97,19 @@ A candle opens at the first rate of the week and closes at the last one. Pattern
 
 The same 209 weeks of EUR/USD, 2007 to 2010, in real order (top) and shuffled (bottom). The 21 widest are gold. [`volatility_clusters.py`](volatility_clusters.py) · [Full article](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
+### 7. Which RSI setting works best?
+
+**We found none. A week after the signal, the best of 30 settings was right 50.5% of the time. In coin-flip markets the best of 30 averages 53.3%.** Four of the 30 were below the coin's range; luck alone puts four or more outside in 12% of the coin-flip markets. Only settings with at least 100 signals compete, in the coin-flip markets too.
+
+<img src="charts/rsi-settings.svg" width="720" alt="Eight RSI settings, two past winners in later years, two rules with a trend filter and Larry Connors' RSI(2) rule, each next to the range of a coin. Two settings lie below the range, everything else inside.">
+
+Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets ended up. The bars are lined up at their middles, so the dot shows the distance from there. Orange: below that range.
+
+- **The best setting of the past was ordinary afterwards.** Up to 1998, RSI(2) with the lines at 65 and 35 came first, right 51.1% of the time. Since 1999 it has been right 50.2% of the time, 11th of the 24 settings with enough signals. In 95% of the coin-flip markets, a winner picked the same way is right 43.3% to 58.1% of the time afterwards.
+- **A high win rate can come from the exit alone.** Larry Connors' RSI(2) rule closes 63.6% of its trades in profit. On coin flips it closes 63.3% on average: getting out as soon as the price crosses its 5-day average makes many small wins and fewer, larger losses.
+
+[`rsi_settings_count.py`](rsi_settings_count.py) · [Full article](https://fibalgo.com/education/best-rsi-settings?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
+
 ## Run the studies
 
 `python indicator_count.py` prints the tables of study 2, and the other scripts work the same way. Only `ai_seen_vs_new.py` needs `pip install numpy scipy`. Every script loads the rates itself and takes a few minutes, some of them longer. The options and the exact rules stand at the top of each file. What the scripts printed for us is in [`results/`](results), so you can compare. `bash tests/all.sh` runs all checks.
@@ -104,9 +117,9 @@ The same 209 weeks of EUR/USD, 2007 to 2010, in real order (top) and shuffled (b
 ## How the coin works
 
 - Every daily move keeps its real size. One coin a day decides whether all nine currencies keep that day's direction or all turn around. Quiet and wild times stay where they were, and so do the links between the currencies.
-- Then the same count runs again: in 1,000 such markets for the indicators, 2,000 for the patterns, 200 for the AI model. The middle 95% are the grey bar.
+- Then the same count runs again: in 1,000 such markets for the indicators and the RSI settings, 2,000 for the patterns, 200 for the AI model. The middle 95% are the grey bar.
 - Studies 5 and 6 shuffle the order of the trades or days instead.
-- The rules of studies 2, 3 and 4 were written down before the first count.
+- The rules of studies 2, 3, 4 and 7 were written down before the first count.
 
 ## What this can't tell you
 

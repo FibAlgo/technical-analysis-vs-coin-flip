@@ -33,6 +33,7 @@ jobs:
           wait $chart
           keep indicator_count indicator_count.py years=yes
           keep your_rule your_rule.py
+          keep rsi_settings_count rsi_settings_count.py < /dev/null
           keep ai_seen_vs_new ai_seen_vs_new.py
       - name: Save
         run: |

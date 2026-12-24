@@ -7,10 +7,10 @@ import re
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SCRIPTS = 'indicator_count', 'candle_count', 'chart_pattern_count', 'streak_study', 'volatility_clusters', 'ai_seen_vs_new'
+SCRIPTS = 'indicator_count', 'candle_count', 'chart_pattern_count', 'streak_study', 'volatility_clusters', 'ai_seen_vs_new', 'rsi_settings_count'
 CHARTS = {'ai-seen-vs-new': 'ai-seen-vs-new-days-en', 'trend-rules': 'trend-rules-since-1975',
           'candlestick-patterns': 'candlestick-patterns-vs-coin-flip', 'chart-patterns': 'chart-patterns-vs-coin-flip',
-          'volatility': 'volatility-clustering-real-vs-shuffled'}
+          'volatility': 'volatility-clustering-real-vs-shuffled', 'rsi-settings': 'rsi-settings-vs-luck'}
 FONT = 'Inter, Arial, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif'
 BACK, LINE, BAR, TEXT, SOFT, BLUE = '#121316', '#2c2e35', '#4b4f5a', '#ededed', '#bcbec5', '#5fb7e6'
 

@@ -7,5 +7,6 @@ python candle_count.py selftest
 python chart_pattern_count.py selftest
 python streak_study.py mode=selftest
 python volatility_clusters.py test=true
+python rsi_settings_count.py test < /dev/null
 python tests/test_your_rule.py
 python tests/test_ai_seen_vs_new.py
