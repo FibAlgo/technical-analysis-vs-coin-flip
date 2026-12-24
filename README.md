@@ -50,7 +50,7 @@ It warns you if your rule looks at rates from after the signal.
 
 <img src="charts/ai-seen-vs-new.svg" width="480" alt="Real market: 66.5% right on seen days, 50.3% on new ones. Coin-flip market: 66.5% and 50.0%.">
 
-The model looks up the 8 past days most like today and follows what most of them did (nearest neighbours). [`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [Full article](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+The model looks up the 8 past days most like today and follows what most of them did (nearest neighbours). [`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [Full article](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ### 2. Do RSI, MACD, Bollinger Bands and moving averages call the direction?
 
@@ -60,7 +60,7 @@ Following the four trend rules every day earned 2.5% to 4.2% a year up to 1998, 
 
 <img src="charts/trend-rules.svg" width="720" alt="The yearly gain of four trend rules, added up since 1975: 89% by 1989, 100% by 1998 and 110% by 2026.">
 
-The average of the four trend rules, each year's gain added up, before costs. Grey: 95% of 1,000 coin-flip markets. Most of the gain came before 1990, a cut we chose after seeing this chart. The chart counts every year the same, the yearly figures above count every day of every currency the same, so the two don't add up exactly. [`indicator_count.py`](indicator_count.py) · [Full article](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+The average of the four trend rules, each year's gain added up, before costs. Grey: 95% of 1,000 coin-flip markets. Most of the gain came before 1990, a cut we chose after seeing this chart. The chart counts every year the same, the yearly figures above count every day of every currency the same, so the two don't add up exactly. [`indicator_count.py`](indicator_count.py) · [Full article](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ### 3. Do candlestick patterns work?
 
@@ -68,7 +68,7 @@ The average of the four trend rules, each year's gain added up, before costs. Gr
 
 <img src="charts/candlestick-patterns.svg" width="720" alt="Eight groups of candlestick patterns, each inside the range of a coin.">
 
-A candle opens at the first rate of the week and closes at the last one. Patterns that need a wick are left out, because one rate a day has no real highs and lows. [`candle_count.py`](candle_count.py) · [Full article](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+A candle opens at the first rate of the week and closes at the last one. Patterns that need a wick are left out, because one rate a day has no real highs and lows. [`candle_count.py`](candle_count.py) · [Full article](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ### 4. Do chart patterns work?
 
@@ -79,7 +79,7 @@ A candle opens at the first rate of the week and closes at the last one. Pattern
 - **Has the rate moved in the breakout direction 20 trading days later?** At the main swing size, 12 of 14 families were inside the range. Triple tops and bottoms (right in 22 of 30) and rectangles were above it, but not at the smaller or larger size. Luck alone puts two or more families outside in 16% of the coin-flip markets. All together: 52.0% at the main size, inside. Without flags, which have only one size, 52.9% at the smaller size (coin: 47.8% to 52.2%) and 54.7% at the larger (45.6% to 54.3%), both just above.
 - **Does it reach the pattern's target before its stop?** Three families were above the range at the main size, none of them at another size. Luck puts three or more outside in only 4% of the markets.
 
-[`chart_pattern_count.py`](chart_pattern_count.py) · [Full article](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+[`chart_pattern_count.py`](chart_pattern_count.py) · [Full article](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ### 5. Do losing trades come in streaks?
 
@@ -87,7 +87,7 @@ A candle opens at the first rate of the week and closes at the last one. Pattern
 
 <img src="charts/losing-streaks.svg" width="720" alt="Losing streaks counted and in random order. 3 or more: 1,537 and 1,555. 5 or more: 518 and 555. 7 or more: 179 and 208. 10 or more: 38 and 49.">
 
-[`streak_study.py`](streak_study.py) · [Full article](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+[`streak_study.py`](streak_study.py) · [Full article](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ### 6. Does a big day bring another big day?
 
@@ -95,7 +95,7 @@ A candle opens at the first rate of the week and closes at the last one. Pattern
 
 <img src="charts/volatility.svg" width="480" alt="209 weeks of EUR/USD in real order and shuffled. In real order the widest weeks stand in two groups.">
 
-The same 209 weeks of EUR/USD, 2007 to 2010, in real order (top) and shuffled (bottom). The 21 widest are gold. [`volatility_clusters.py`](volatility_clusters.py) · [Full article](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+The same 209 weeks of EUR/USD, 2007 to 2010, in real order (top) and shuffled (bottom). The 21 widest are gold. [`volatility_clusters.py`](volatility_clusters.py) · [Full article](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
 ## Run the studies
 
@@ -122,4 +122,4 @@ Found a mistake? Please open an issue.
 
 ---
 
-Made by [FibAlgo](https://fibalgo.com/?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip). We also publish [open-source TradingView indicators](https://github.com/FibAlgo/free-tradingview-indicators).
+Made by [FibAlgo](https://fibalgo.com/?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme). Our [open-source TradingView indicators](https://github.com/FibAlgo/free-tradingview-indicators) are on GitHub too, and 29 more free ones (order blocks, fair value gaps, liquidity, Wyckoff) open with a [free FibAlgo account](https://fibalgo.com/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme).

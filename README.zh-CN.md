@@ -50,7 +50,7 @@ def rule(price):
 
 <img src="charts/ai-seen-vs-new.svg" width="480" alt="真实市场：样本内 66.5%，样本外 50.3%。硬币市场：66.5% 和 50.0%。">
 
-图中 seen 指样本内，new 指样本外。模型会找出历史上和今天最像的 8 天，按其中多数的走势来判断（K 近邻算法，KNN）。[`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [完整文章（英文）](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+图中 seen 指样本内，new 指样本外。模型会找出历史上和今天最像的 8 天，按其中多数的走势来判断（K 近邻算法，KNN）。[`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [完整文章（英文）](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 2. RSI、MACD、布林带和均线能判断方向吗？
 
@@ -60,7 +60,7 @@ def rule(price):
 
 <img src="charts/trend-rules.svg" width="720" alt="四条趋势规则的年收益从 1975 年起累加：到 1989 年 89%，到 1998 年 100%，到 2026 年 110%。">
 
-四条趋势规则的平均年收益，逐年累加（单利），未扣成本。灰色：1,000 个硬币市场中 95% 所在的范围。大部分收益来自 1990 年以前，这个分界是看过图之后才选的。图中每一年的权重相同，而上面的年收益按每种货币的每一天计算，所以两者不能精确对上。[`indicator_count.py`](indicator_count.py) · [完整文章（英文）](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+四条趋势规则的平均年收益，逐年累加（单利），未扣成本。灰色：1,000 个硬币市场中 95% 所在的范围。大部分收益来自 1990 年以前，这个分界是看过图之后才选的。图中每一年的权重相同，而上面的年收益按每种货币的每一天计算，所以两者不能精确对上。[`indicator_count.py`](indicator_count.py) · [完整文章（英文）](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 3. K线形态有用吗？
 
@@ -68,7 +68,7 @@ def rule(price):
 
 <img src="charts/candlestick-patterns.svg" width="720" alt="八组K线形态，每一组都落在抛硬币的范围内。">
 
-每根周K线以当周第一个汇率开盘，以最后一个汇率收盘。每天只有一个汇率，没有真实的最高价和最低价，所以需要影线的形态没有统计。[`candle_count.py`](candle_count.py) · [完整文章（英文）](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+每根周K线以当周第一个汇率开盘，以最后一个汇率收盘。每天只有一个汇率，没有真实的最高价和最低价，所以需要影线的形态没有统计。[`candle_count.py`](candle_count.py) · [完整文章（英文）](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 4. 图表形态有用吗？
 
@@ -79,7 +79,7 @@ def rule(price):
 - **突破后第 20 个交易日，汇率是否朝突破方向移动？** 在主要波段级别上，14 类中有 12 类落在范围内。三重顶/三重底（30 次中对了 22 次）和矩形高于范围，但在更小和更大的级别上都没有。单凭运气，也有 16% 的硬币市场会出现两类或更多落在范围外。全部合计：主要级别 52.0%，在范围内。旗形只有一个级别，不计旗形时，较小级别是 52.9%（硬币 47.8% 到 52.2%），较大级别是 54.7%（硬币 45.6% 到 54.3%），都略高于范围。
 - **是否先到目标价，后到止损价？** 在主要级别上有三类高于范围，换一个级别就都没有了。单凭运气，只有 4% 的硬币市场会出现三类或更多落在范围外。
 
-[`chart_pattern_count.py`](chart_pattern_count.py) · [完整文章（英文）](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+[`chart_pattern_count.py`](chart_pattern_count.py) · [完整文章（英文）](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 5. 亏损会扎堆出现吗？
 
@@ -87,7 +87,7 @@ def rule(price):
 
 <img src="charts/losing-streaks.zh.svg" width="720" alt="连续亏损的实际次数和打乱顺序后的平均次数。3 笔及以上：1,537 和 1,555。5 笔及以上：518 和 555。7 笔及以上：179 和 208。10 笔及以上：38 和 49。">
 
-[`streak_study.py`](streak_study.py) · [完整文章（英文）](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+[`streak_study.py`](streak_study.py) · [完整文章（英文）](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 6. 大波动之后还会有大波动吗？
 
@@ -95,7 +95,7 @@ def rule(price):
 
 <img src="charts/volatility.svg" width="480" alt="EUR/USD 的 209 周，真实顺序和打乱后的顺序。真实顺序中，波动最大的那些周集中在两段时间里。">
 
-EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图是打乱后的顺序。金色是波动最大的 21 周。[`volatility_clusters.py`](volatility_clusters.py) · [完整文章（英文）](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图是打乱后的顺序。金色是波动最大的 21 周。[`volatility_clusters.py`](volatility_clusters.py) · [完整文章（英文）](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ## 运行这些研究
 
@@ -122,4 +122,4 @@ EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图�
 
 ---
 
-由 [FibAlgo](https://fibalgo.com/zh?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh) 开发。我们还发布了[开源 TradingView 指标](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md)。
+由 [FibAlgo](https://fibalgo.com/zh?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh) 开发。我们的[开源 TradingView 指标](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md)也在 GitHub 上，另有 29 个免费指标（订单块、公允价值缺口、流动性、威科夫等），[注册免费账号](https://fibalgo.com/zh/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)后即可使用。
