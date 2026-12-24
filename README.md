@@ -6,9 +6,9 @@
 
 Popular trading ideas, each next to a control group: made-up markets where only luck decides. Three results from the Federal Reserve’s daily exchange rates:
 
-- **A small AI model got 66.5% right on days it had seen, but 50.3% on new days.** Pure luck gives 49.7% to 50.4% there.
-- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). On made-up markets, the same rule was right 47.0% to 53.2% of the time.
-- **Big moves clustered, but direction didn’t.** After a move in the top 10% of the past 250 days, the next day was also that big 16.6% of the time (shuffled: 10.0%). It went the same way 49.9% of the time.
+- **A small AI model (KNN) predicted whether an exchange rate would be higher or lower four trading days later.** It got 66.5% right on days it had seen, but only 50.3% on new days. On new days, luck alone gives 49.7% to 50.4%.
+- **RSI signals got the direction right 48.6% of the time** (2,937 signals, checked 20 trading days later). Luck alone gives 47.0% to 53.2%.
+- **Big moves came in groups, but didn’t tell us which way the price would go.** After one of the 25 biggest moves of the past 250 days, the next day also cleared that threshold 16.6% of the time. In random order, it was 10.0%. When the next day’s rate changed, it moved in the same direction as the big move 49.9% of the time.
 
 **Have a rule of your own?** [`your_rule.py`](#test-your-own-rule) compares it with luck in the same way, on these rates or on a chart you export from TradingView or MetaTrader 5.
 
@@ -18,17 +18,20 @@ Each Python script here takes one popular idea and counts how often it was right
 
 Indicators and chart patterns are judged 20 trading days after the signal, candlesticks after four weeks, the AI model after four days. The candles are weekly and built from one rate a day. The real highs and lows are missing, so patterns that need a wick aren’t counted.
 
-**None of these nine could be told apart from luck.** The two clearest results outside the range of luck: big days come in groups, and four trend rules earned more than luck allows in 1975–1998, most of it before 1990, but not since.
+**All nine results in the chart fall within the range of luck.** The chart counts how often the direction was right, not how much a trade earned.
+
+Four of the nine are trend rules: the golden and death cross, the 200-day moving average, MACD and the 20-day breakout. We also tested each rule by holding a position every day. In 1975–1998, all four earned more than the coin-flip range, before costs and interest. Most of the gain came before 1990. Since 1999, all four have been inside the range.
 
 ## Test your own rule
 
 ```
 git clone https://github.com/FibAlgo/technical-analysis-vs-coin-flip
 cd technical-analysis-vs-coin-flip
-python your_rule.py
+python your_rule.py              # Fed exchange rates
+python your_rule.py chart.csv    # your own chart: replace chart.csv with your file name
 ```
 
-Python 3.8 or later, nothing to install. The file comes with the RSI rule of study 2, so this is what you should see after a few minutes:
+Python 3.8 or later, nothing to install. The script starts with the RSI rule from the chart above. With no file name, you should see this after a few minutes:
 
 ```
 Fed H.10, 9 currencies, 98,452 daily rates up to 2026-12-18
@@ -75,6 +78,8 @@ Inside that range: this cannot be told apart from luck.
 - **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`
 - **Use normal candles,** not Heikin Ashi or Renko. Nobody traded at those prices.
 - Your file is only read on your computer.
+
+**Want to test order blocks or liquidity sweeps?** Our [ICT / SMC backtest](https://github.com/FibAlgo/smart-money-concepts-backtest#test-your-own-chart) reads the same CSV. For SMT divergence, give it two charts with the same candle interval.
 
 ## The seven studies
 
