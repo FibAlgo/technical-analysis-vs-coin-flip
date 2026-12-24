@@ -90,7 +90,7 @@ Inside that range: this cannot be told apart from luck.
 ```
 
 - **The coin-flip markets keep the trend of your chart.** Without it, almost any rule that buys looks clever on a chart that went up. We tried it on 160 made-up charts with a steady rise and nothing else but luck: compared with a plain coin, buying every 20-candle breakout looked better than luck in 67 of them. With the trend kept, in 3 ([`tests/trend_check.py`](tests/trend_check.py)).
-- **Few signals, wide range.** With 79 signals, anything from 37% to 64% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up.
+- **Few signals, wide range.** With 79 signals, anything from 37% to 64% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up. If a rule really is right 55% of the time, it takes about 6,000 candles for MACD or engulfing to show it in four of five charts, and about 45,000 for RSI, which signals less often.
 - **Does your rule need highs and lows?** Write `def rule(price, high, low)`.
 - **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`. Take them from the same source, so that their clocks agree.
 - **Use normal candles,** not Heikin Ashi or Renko. Nobody traded at those prices.

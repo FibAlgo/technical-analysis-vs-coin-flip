@@ -7,10 +7,21 @@ from datetime import datetime, timedelta, timezone
 
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 DAY_OR_MONTH = re.compile(r'(\d{1,2})[./-](\d{1,2})[./-](\d{4})(.*)', re.S)
+YEAR_FIRST = re.compile(r'(\d{4})[./-](\d{1,2})[./-](\d{1,2})(.*)', re.S)
+HOUR = re.compile(r'([ T]) *(\d{1,2})(:.*?) ?([AaPp]?)[Mm]?$', re.S)
 THOUSANDS = re.compile(r'\d{1,3}(,\d{3})+(\.\d+)?$')
 NAMES = {'price': 'close', 'close/last': 'close', 'zuletzt': 'close', 'eröffn.': 'open', 'hoch': 'high', 'tief': 'low', 'datum': 'date',  # investing.com, Nasdaq
          '开盘': 'open', '开盘价': 'open', '最高': 'high', '最高价': 'high', '最低': 'low', '最低价': 'low', '收盘': 'close', '收盘价': 'close',
          '日期': 'date', '时间': 'time', '交易日期': 'date'}  # AkShare and other Chinese sources
+
+
+def clock(text):
+    '''3:00 and 3:00:00 PM, as Excel writes them, with two digits for the hour'''
+    found = HOUR.match(text)
+    if not found:
+        return text
+    between, hour, rest, half = found.groups()
+    return '%s%02d%s' % (between, int(hour) % 12 + 12 * (half in 'Pp') if half else int(hour), rest)
 
 
 def read_time(text, day_first=True):
@@ -20,13 +31,17 @@ def read_time(text, day_first=True):
     if local:  # 24.12.2026 or 12/24/2026
         one, two, year, rest = local.groups()
         text = '%s-%02d-%02d%s' % ((year, int(two), int(one), rest) if day_first else (year, int(one), int(two), rest))
+    local = YEAR_FIRST.match(text)
+    if local:  # 2026/1/5
+        year, month, day, rest = local.groups()
+        text = '%s-%02d-%02d%s' % (year, int(month), int(day), rest)
     if len(text) == 8 and text.isdigit() and text[:2] in ('19', '20') and text[6:] != '00':
         text = '-'.join((text[:4], text[4:6], text[6:]))
     try:
         number = float(text)
     except ValueError:
         text = text.replace('Z', '+00:00')
-        when = datetime.fromisoformat(text[:10].replace('.', '-').replace('/', '-') + text[10:])
+        when = datetime.fromisoformat(text[:10] + clock(text[10:]))
         return when.replace(tzinfo=timezone.utc) if when.tzinfo is None else when.astimezone(timezone.utc)
     while abs(number) > 1e11:
         number /= 1000
@@ -70,7 +85,7 @@ def read_candles(path):
         cell = cell.strip().lstrip('$')
         return float(cell.replace('.', '').replace(',', '.') if decimal_comma and ',' in cell else cell.replace(',', ''))
 
-    found, bad = {}, 0
+    found, bad, first = {}, 0, ''
     for row in rows:
         try:
             t = read_time(' '.join(row[i].strip() for i in when), day_first)
@@ -79,9 +94,12 @@ def read_candles(path):
                 raise ValueError
             found[t] = (o, h, l, c)
         except (ValueError, IndexError, OverflowError):
-            bad += 1
+            bad, first = bad + 1, first or separator.join(row)
     if len(found) < 300:
         sys.exit('%s: %d candles could be read and %d rows could not. At least 300 candles are needed.\n'
                  'Expected: a time column and open, high, low, close, as TradingView and MetaTrader 5 export them. First line: %s' % (
                      path, len(found), bad, lines[0][:120]))
+    if bad > 0.05 * (bad + len(found)):
+        sys.exit('%s: %d of %d rows could not be read, and without them every result would be wrong. The first of these rows: %s' % (
+            path, bad, bad + len(found), first[:120]))
     return [(t,) + found[t] for t in sorted(found)], bad

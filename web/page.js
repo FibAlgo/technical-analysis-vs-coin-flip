@@ -277,6 +277,8 @@ function facts(one, notes) {
 
 function reason(text) {
   if (!zh) return text;
+  const holes = text.match(/^(.*): ([0-9]+) of ([0-9]+) rows could not be read, .*? The first of these rows: (.*)$/s);
+  if (holes) return fill(T.holes, { name: holes[1], n: holes[2], all: holes[3], row: holes[4] });
   const short = text.match(/^(.*): ([0-9]+) candles could be read and ([0-9]+) rows could not/);
   return short ? fill(T.short, { name: short[1], n: short[2], bad: short[3] }) : / is empty[.]$/.test(text) ? T.empty : text;
 }

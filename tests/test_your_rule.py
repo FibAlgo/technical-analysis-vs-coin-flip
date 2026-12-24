@@ -72,6 +72,9 @@ FILES = {
     'TradingView, ISO time': ('time,open,high,low,close\n' + rows(lambda t: t.astimezone(new_york).isoformat()), 'utf-8'),
     'MetaTrader 5': ('<DATE>\t<TIME>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\n' + rows(lambda t: t.strftime('%Y.%m.%d\t%H:%M:%S'), '\t'), 'utf-16'),
     'no header, decimal commas': (rows(lambda t: t.strftime('%Y-%m-%d %H:%M'), ';').replace('.', ','), 'utf-8'),
+    'Excel in the United States': ('time,open,high,low,close\n' + rows(lambda t: '%d/%d/%d %d:%02d' % (t.month, t.day, t.year, t.hour, t.minute)), 'utf-8'),
+    'Excel, AM and PM': ('time,open,high,low,close\n' + rows(lambda t: '%d/%d/%d %d:00:00 %s' % (t.month, t.day, t.year, t.hour % 12 or 12, 'PM' if t.hour > 11 else 'AM')), 'utf-8'),
+    'Excel in China': ('time,open,high,low,close\n' + rows(lambda t: '%d/%d/%d %d:00' % (t.year, t.month, t.day, t.hour)), 'utf-8'),
     'Dukascopy': ('Gmt time,Open,High,Low,Close,Volume\n' + rows(lambda t: t.strftime('%d.%m.%Y %H:%M:%S.000')).replace('\n', ',12.5\n') + ',12.5', 'utf-8'),
 }
 with tempfile.TemporaryDirectory() as folder:
@@ -97,6 +100,14 @@ with tempfile.TemporaryDirectory() as folder:
     with open(path, 'w') as file:
         file.write('time,open,high,low,close\n' + rows(lambda t: t.strftime('%Y-%m-%d %H:%M')) + '\n2026-01-01,1,0.5,2,1\n')
     assert read_candles(path)[1] == 1, 'a high below its low makes no candle'
+    with open(path, 'w') as file:
+        file.write('time,open,high,low,close\n' + rows(lambda t: t.strftime('%Y-%m-%d %H:%M') if t.hour > 2 else 'at night'))
+    try:
+        read_candles(path)
+    except SystemExit as reason:
+        assert '150 of 1200 rows could not be read' in str(reason) and 'at night' in str(reason), reason
+    else:
+        raise AssertionError('a file with holes must be refused')
 
 
 def market(made):
