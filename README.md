@@ -4,7 +4,11 @@
 
 [![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
 
-Does RSI call the direction better than a coin? Do candlestick patterns, chart patterns, a small machine learning model?
+Three results from the Federal Reserve’s daily exchange rates:
+
+- **A small AI model got 66.5% right on days it had seen, but 50.3% on new days.** On new days in coin-flip markets: 49.7%–50.4%.
+- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). Coin-flip markets: 47.0%–53.2%.
+- **Big moves clustered, but direction didn’t.** After a move in the top 10% of the past 250 days, the next day was also that big 16.6% of the time (shuffled: 10.0%). It went the same way 49.9% of the time.
 
 Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar (17 in study 5), going back to 1974, up to 18 December 2026. Then it repeats the count in 200 to 2,000 markets made by chance. In studies 5 and 6 the order is shuffled, in all others a coin decides the direction of every day. If the real result lies inside the range that chance reaches, it can't be told apart from luck.
 
