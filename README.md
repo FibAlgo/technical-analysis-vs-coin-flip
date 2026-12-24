@@ -20,7 +20,7 @@ Indicators and chart patterns are judged 20 trading days after the signal, candl
 
 **All nine results in the chart fall within the range of luck.** The chart counts how often the direction was right, not how much a trade earned.
 
-Four of the nine are trend rules: the golden and death cross, the 200-day moving average, MACD and the 20-day breakout. We also tested each rule by holding a position every day. In 1975–1998, all four earned more than the coin-flip range, before costs and interest. Most of the gain came before 1990. Since 1999, all four have been inside the range.
+Four of the nine are trend rules: the golden and death cross, the 200-day moving average, MACD and the 20-day breakout. We also tested each rule by holding a position every day: long while it says up, short while it says down. A rule can be right about half the time and still earn, if its wins are bigger than its losses. In 1975–1998, all four earned more than the coin-flip range, before costs and interest. Most of the gain came before 1990. Since 1999, all four have been inside the range.
 
 ## Test your own rule
 
