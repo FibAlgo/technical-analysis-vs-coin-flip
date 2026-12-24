@@ -4,13 +4,17 @@
 
 [![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
 
-Popular trading ideas, each next to a control group: made-up markets where only luck decides. Three results from the Federal Reserve’s daily exchange rates:
+Popular trading ideas, each next to a control group: made-up markets where only luck decides.
+
+**Try it on your own chart: [drop your file on this page](https://fibalgo.github.io/technical-analysis-vs-coin-flip/).** It counts how often RSI, MACD, moving averages, Bollinger Bands and candlestick patterns got the direction right on your candles, next to pure luck. You can also write your own rule there. No Python needed, and the file stays on your computer.
+
+Three results from the Federal Reserve’s daily exchange rates:
 
 - **A small AI model (KNN) predicted whether an exchange rate would be higher or lower four trading days later.** It got 66.5% right on days it had seen, but only 50.3% on new days. On new days, luck alone gives 49.7% to 50.4%.
 - **RSI signals got the direction right 48.6% of the time** (2,937 signals, checked 20 trading days later). Luck alone gives 47.0% to 53.2%.
 - **Big moves came in groups, but didn’t tell us which way the price would go.** After one of the 25 biggest moves of the past 250 days, the next day also cleared that threshold 16.6% of the time. In random order, it was 10.0%. When the next day’s rate changed, it moved in the same direction as the big move 49.9% of the time.
 
-**Have a rule of your own?** [`your_rule.py`](#test-your-own-rule) compares it with luck in the same way, on these rates or on a chart you export from TradingView or MetaTrader 5.
+**Have a rule of your own?** Write it [on the page](https://fibalgo.github.io/technical-analysis-vs-coin-flip/#own) or in [`your_rule.py`](#test-your-own-rule). Both compare it with luck in the same way.
 
 Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar, going back to 1974, up to 18 December 2026. Then it runs the same count on 200 to 2,000 made-up markets where only luck decides. If the real result lies inside the range that luck reaches, it can't be told apart from luck.
 
@@ -56,26 +60,39 @@ It warns you if your rule looks at prices from after the signal.
 1. **Export the candles.**
    - **TradingView** (Plus plan or higher): choose "Download chart data…" from the dropdown menu above the chart. You get the candles that are loaded, so scroll the chart to the left first if you want more.
    - **MetaTrader 5** (free): press Ctrl+U, open the Bars tab, choose the symbol and the time frame, click Request, then export the bars.
-2. **Give the file to the script.**
+   - **Dukascopy** and **Binance** (free): the CSV files of Dukascopy's Historical Data Export and of data.binance.vision work as they are.
+2. **Give the file to a script.** [`your_chart.py`](your_chart.py) counts the six indicator rules and 19 candlestick patterns, `your_rule.py` counts your own rule. Or [drop it on the page](https://fibalgo.github.io/technical-analysis-vs-coin-flip/), which runs the same two scripts in your browser.
 
 ```
+python your_chart.py chart.csv
 python your_rule.py chart.csv
 ```
 
-You can try it with the two files in [`examples/`](examples). A random number generator made them, so there is nothing to find in them:
+You can try them with the two files in [`examples/`](examples). A random number generator made them, so there is nothing to find in them. That MACD is below its range here is luck:
+
+```
+$ python your_chart.py examples/random_tradingview.csv
+...
+20 candles after the signal             cases   right   pure luck
+  MACD crosses its signal line            227   44.5%   45.2% to 55.2%   BELOW
+  RSI back above 30 or below 70            79   46.8%   36.7% to 64.4%   inside
+  20-candle breakout                       89   47.2%   40.4% to 60.3%   inside
+...
+2 of 18 rows outside the range of luck. In 22% of the coin-flip markets at least as many are outside.
+```
 
 ```
 $ python your_rule.py examples/random_tradingview.csv
 random_tradingview.csv: 3,000 candles from 2026-01-05 to 2026-06-26. The price rose 1.5%.
 79 signals. 20 candles later 46.8% of them were right.
-In 95% of 1,000 coin-flip markets with the same trend the same rule was right 37.2% to 64.4% of the time.
+In 95% of 1,000 coin-flip markets with the same trend the same rule was right 36.7% to 64.4% of the time.
 Inside that range: this cannot be told apart from luck.
 ```
 
 - **The coin-flip markets keep the trend of your chart.** Without it, almost any rule that buys looks clever on a chart that went up. We tried it on 160 made-up charts with a steady rise and nothing else but luck: compared with a plain coin, buying every 20-candle breakout looked better than luck in 67 of them. With the trend kept, in 3 ([`tests/trend_check.py`](tests/trend_check.py)).
 - **Few signals, wide range.** With 79 signals, anything from 37% to 64% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up.
 - **Does your rule need highs and lows?** Write `def rule(price, high, low)`.
-- **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`
+- **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`. Take them from the same source, so that their clocks agree.
 - **Use normal candles,** not Heikin Ashi or Renko. Nobody traded at those prices.
 - Your file is only read on your computer.
 
@@ -152,7 +169,7 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 
 ## Run the studies
 
-`python indicator_count.py` prints the tables of study 2, and the other scripts work the same way. Only `ai_seen_vs_new.py` needs `pip install numpy scipy`. Every script loads the rates itself and takes a few minutes, some of them longer. The options and the exact rules stand at the top of each file. What the scripts printed for us is in [`results/`](results), so you can compare. `bash tests/all.sh` runs all checks.
+`python indicator_count.py` prints the tables of study 2, and the other scripts work the same way. Only `ai_seen_vs_new.py` needs `pip install numpy scipy`. Every script loads the rates itself and takes a few minutes, some of them longer. The options and the exact rules stand at the top of each file. What the scripts printed for us is in [`results/`](results), so you can compare. `bash tests/all.sh` runs all checks but the one of the browser page, `tests/test_page.py`.
 
 ## How the coin works
 
@@ -169,7 +186,7 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 
 ## Data and licence
 
-Rates: Board of Governors of the Federal Reserve System, Foreign Exchange Rates, H.10. Some scripts can also use the euro reference rates of the European Central Bank. The scripts download them, no rates are stored here. All counts and percentages are our own calculations. Code: [MIT](LICENSE). Nothing here is trading advice.
+Rates: Board of Governors of the Federal Reserve System, Foreign Exchange Rates, H.10. Some scripts can also use the euro reference rates of the European Central Bank. The scripts download them, no rates are stored here. All counts and percentages are our own calculations. Code: [MIT](LICENSE). The page runs Python with [Pyodide](https://pyodide.org) (MPL 2.0); `web/python_stdlib.zip` is Python's own standard library from there (PSF licence). Nothing here is trading advice.
 
 Found a mistake? Please open an issue.
 

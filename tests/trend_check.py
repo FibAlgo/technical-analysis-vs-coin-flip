@@ -48,7 +48,7 @@ def one(seed):
     your_rule.prepare({'made up': chart(seed)})
     keeps = above()
     base, days = your_rule.MARKET
-    plain = [(sides, moves, [[-m for m in moves[i]] for i in (0, 2, 1, 3)], place) for sides, moves, _, place in base]
+    plain = [(sides, moves, [[-m for m in moves[i]] for i in (0, 2, 1, 3)], *more) for sides, moves, _, *more in base]
     your_rule.MARKET = plain, days
     return keeps, above()
 

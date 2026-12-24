@@ -4,19 +4,23 @@
 
 [![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
 
-**每条规则都配了随机对照组：** 只由运气决定涨跌的随机行情。用美联储公布的每日汇率回测，先看三个结果：
+**每条规则都配了随机对照组：** 只由运气决定涨跌的随机行情。
+
+**用你自己的图表试试：[打开网页，选择 K 线文件](https://fibalgo.github.io/technical-analysis-vs-coin-flip/?lang=zh)。** 网页会统计 RSI、MACD、均线、布林带和 K 线形态在你的图表上有多少次猜对了方向，和纯靠运气的结果放在一起比。也可以写自己的规则来测。不用装 Python，文件只在你的设备上读取，不会上传。
+
+用美联储公布的每日汇率回测，先看三个结果：
 
 - **小型 AI 模型（KNN）预测四个交易日后的涨跌。** 在见过的数据上，方向猜对了 66.5%；换成没见过的数据，只有 50.3%。在新数据上，纯靠运气也能猜对 49.7% 到 50.4%。
 - **RSI 发出 2,937 次信号，20 个交易日后看，方向猜对了 48.6%。** 纯靠运气，能猜对 47.0% 到 53.2%。
 - **大波动会扎堆，但看不出方向。** 当天波动幅度排进过去 250 天的前 25 名，次日波动也超过这条门槛的比例是 16.6%。把每天的行情随机打乱后，只有 10.0%。大波动之后，扣除次日汇率不变的情况，次日跟前一天同向的占 49.9%。
 
-**想测自己的规则？** [`your_rule.py`](#检验你自己的规则) 会用同样的方法把它和运气比一比：可以用这些汇率，也可以用你从 TradingView 或 MetaTrader 5 导出的 K 线。
+**想测自己的规则？** 可以[写在网页上](https://fibalgo.github.io/technical-analysis-vs-coin-flip/?lang=zh#own)，也可以写在 [`your_rule.py`](#检验你自己的规则) 里。两边的统计方法一样，都会和纯靠运气的结果比。
 
 每个 Python 脚本都检验一个常见说法。数据是美联储公布的每日汇率：九种货币兑美元，最早从 1974 年开始，到 2026 年 12 月 18 日为止。脚本先统计这个说法对了多少次，然后在 200 到 2,000 组随机行情里，把同样的统计再跑一遍。如果真实结果落在运气能达到的范围之内，就无法排除只是运气。
 
 <img src="charts/overview.zh.svg" width="720" alt="九种方向判断的准确率，以及随机行情的范围。九种全部落在范围之内。">
 
-判断对错的时间点：技术指标和图表形态是信号出现后第 20 个交易日，K线形态是四周后，AI 模型是四天后。周 K 线由每天一个汇率拼成，没有真正的最高价和最低价，所以需要影线的形态没有统计。
+判断对错的时间点：技术指标和图表形态是信号出现后第 20 个交易日，K 线形态是四周后，AI 模型是四天后。周 K 线由每天一个汇率拼成，没有真正的最高价和最低价，所以需要影线的形态没有统计。
 
 **图中这九种方法，准确率都没超出纯靠运气的范围。** 这里看的是方向猜对了多少次，不是赚了多少钱。
 
@@ -56,26 +60,39 @@ def rule(price):
 1. **导出 K 线。**
    - **TradingView**（Plus 或更高套餐）：在图表上方工具栏的下拉菜单里选“下载图表数据…”（Download chart data…）。图表加载了多少就导出多少，想要更多，先把图表往左拖。
    - **MetaTrader 5**（免费）：按 Ctrl+U 打开“交易品种”，切到“柱”（Bars）标签，选好品种和周期，点“请求”，再导出。
-2. **把文件交给脚本。**
+   - **Dukascopy** 和**币安**（免费）：Dukascopy 历史数据导出（Historical Data Export）的 CSV，以及 data.binance.vision 上的 CSV，都可以直接用。
+2. **把文件交给脚本。** [`your_chart.py`](your_chart.py) 统计六条指标规则和 19 种 K 线形态，`your_rule.py` 统计你自己的规则。也可以[在网页上选文件](https://fibalgo.github.io/technical-analysis-vs-coin-flip/?lang=zh)，浏览器里跑的就是这两个脚本。
 
 ```
+python your_chart.py chart.csv
 python your_rule.py chart.csv
 ```
 
-可以先用 [`examples/`](examples) 里的两个文件试跑。它们是随机生成的，本来就没有规律：
+可以先用 [`examples/`](examples) 里的两个文件试跑。它们是随机生成的，本来就没有规律。下面 MACD 低于范围（BELOW），纯属运气：
+
+```
+$ python your_chart.py examples/random_tradingview.csv
+...
+20 candles after the signal             cases   right   pure luck
+  MACD crosses its signal line            227   44.5%   45.2% to 55.2%   BELOW
+  RSI back above 30 or below 70            79   46.8%   36.7% to 64.4%   inside
+  20-candle breakout                       89   47.2%   40.4% to 60.3%   inside
+...
+2 of 18 rows outside the range of luck. In 22% of the coin-flip markets at least as many are outside.
+```
 
 ```
 $ python your_rule.py examples/random_tradingview.csv
 random_tradingview.csv: 3,000 candles from 2026-01-05 to 2026-06-26. The price rose 1.5%.
 79 signals. 20 candles later 46.8% of them were right.
-In 95% of 1,000 coin-flip markets with the same trend the same rule was right 37.2% to 64.4% of the time.
+In 95% of 1,000 coin-flip markets with the same trend the same rule was right 36.7% to 64.4% of the time.
 Inside that range: this cannot be told apart from luck.
 ```
 
 - **对照用的随机行情会保留你这张图原有的涨跌趋势。** 不保留的话，只要行情一路上涨，几乎任何做多的规则都会显得很准。我们用 160 个虚构行情试过，里面只有稳定的涨势和随机波动：对照不带涨势时，“突破 20 根 K 线的高点就做多”在 67 个行情里看起来胜过运气；带上涨势之后，只剩 3 个（[`tests/trend_check.py`](tests/trend_check.py)）。
 - **信号少，范围就宽。** 只有 79 次信号时，37% 到 64% 之间都可能只是运气。最少 300 根 K 线才能运行，建议 3,000 根以上；前 250 根只用来预热，不计入统计。
 - **规则要用最高价和最低价？** 写成 `def rule(price, high, low)`。
-- **几个文件可以合在一起统计：** `python your_rule.py gold.csv silver.csv`
+- **几个文件可以合在一起统计：** `python your_rule.py gold.csv silver.csv`。最好来自同一个来源，时间才对得上。
 - **请用普通 K 线，** 不要用平均 K 线（Heikin Ashi）或砖形图（Renko），那些价格并不是真实的成交价。
 - 文件只在你的电脑上读取，不会上传。
 
@@ -152,7 +169,7 @@ EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图�
 
 ## 运行这些研究
 
-`python indicator_count.py` 会输出研究 2 的表格，其他脚本用法相同。只有 `ai_seen_vs_new.py` 需要 `pip install numpy scipy`。脚本会自动下载汇率数据，通常几分钟跑完，有几个更久。参数和完整规则写在每个文件的开头（英文）。我们运行得到的输出已经放在 [`results/`](results) 里，可以直接对照。`bash tests/all.sh` 运行全部测试。
+`python indicator_count.py` 会输出研究 2 的表格，其他脚本用法相同。只有 `ai_seen_vs_new.py` 需要 `pip install numpy scipy`。脚本会自动下载汇率数据，通常几分钟跑完，有几个更久。参数和完整规则写在每个文件的开头（英文）。我们运行得到的输出已经放在 [`results/`](results) 里，可以直接对照。`bash tests/all.sh` 运行除网页以外的全部测试，网页的测试在 `tests/test_page.py` 里。
 
 ## 随机行情是怎么生成的
 

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page may only talk to itself and to the two places that Python comes from. Your file and your rule can't go anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://registry.npmmirror.com; worker-src blob:; connect-src 'self' https://cdn.jsdelivr.net https://registry.npmmirror.com; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+<title>Do RSI, MACD and candlestick patterns work on your chart? Free backtest in your browser</title>
+<meta name="description" content="Drop in candles from MetaTrader 5 or TradingView. RSI, MACD, moving averages, Bollinger Bands and candlestick patterns are counted on them, next to what pure luck gives. Or test a rule of your own. Nothing to install, your file isn't uploaded.">
+<link rel="canonical" href="https://fibalgo.github.io/technical-analysis-vs-coin-flip/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fibalgo.github.io/technical-analysis-vs-coin-flip/">
+<meta property="og:title" content="Do RSI and MACD work on your chart?">
+<meta property="og:description" content="Drop in candles from MetaTrader 5 or TradingView. Indicators, candlestick patterns or your own rule are counted on them, next to what pure luck gives.">
+<meta property="og:image" content="https://repository-images.githubusercontent.com/1509523661/f6eaffe0-eb91-4051-bc7d-e575a488b79d">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Crect x='4' y='11' width='24' height='10' rx='5' fill='%234b4f5a'/%3E%3Ccircle cx='19' cy='16' r='5' fill='%235fb7e6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="web/page.css">
+<script src="web/text.js" defer></script>
+<script src="web/rules.js" defer></script>
+<script src="web/picture.js" defer></script>
+<script src="web/page.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="dim">technical-analysis-vs-coin-flip · <span data-t="by">open source, by FibAlgo</span></span>
+  <nav><a href="https://github.com/FibAlgo/technical-analysis-vs-coin-flip">GitHub</a><a id="other" href="?lang=zh" lang="zh-CN">中文</a></nav>
+</header>
+<main>
+  <h1 data-t="title">Do RSI and MACD work on your chart?</h1>
+  <p class="lead" data-t="lead">Drop in candles from MetaTrader 5 or TradingView. The page counts how often RSI, MACD, moving averages, Bollinger Bands and candlestick patterns got the direction right on them. Then it counts the same signals on made-up markets where only luck decides, and shows you both.</p>
+
+  <p><a href="#own" data-t="jump">Or test a rule of your own: start from a ready-made one and change a number.</a></p>
+
+  <section class="card drop" id="drop">
+    <strong data-t="drop">Drop your CSV file here</strong>
+    <p class="dim" data-t="need">Use the timeframe you trade. At least 300 candles, 3,000 or more tell you much more.</p>
+    <div class="buttons">
+      <button class="main" id="choose" data-t="choose">Choose a file</button>
+      <button id="example" data-t="example">No file? Try a made-up chart</button>
+    </div>
+    <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain" multiple hidden>
+    <p><small data-t="private">Your file stays on this device. The counting runs in your browser, nothing is uploaded.</small></p>
+  </section>
+
+  <details>
+    <summary data-t="where">Where do I get the file?</summary>
+    <ul id="sources">
+      <li>MetaTrader 5, free: press Ctrl+U, choose the symbol and open the Bars tab. Pick the timeframe and the dates, click Request, then Export Bars.</li>
+      <li>TradingView, Plus plan or higher: choose Download chart data from the menu in the upper toolbar. You get the candles that your chart has loaded, so scroll left first.</li>
+      <li>Dukascopy, free: the CSV files of its Historical Data Export work as they are, gold and forex included.</li>
+      <li>Binance, free: the public candle files at data.binance.vision work as they are, once unzipped.</li>
+      <li>Anywhere else: a CSV with time, open, high, low and close. Daily files from investing.com or Nasdaq work too.</li>
+      <li>Several files are counted together. Take them from the same source, so that their clocks agree. Use normal candles, not Heikin Ashi or Renko: nobody traded at those prices.</li>
+    </ul>
+  </details>
+
+  <section class="card" id="out" hidden>
+    <h2 id="headline" tabindex="-1"></h2>
+    <div id="facts"></div>
+    <p id="chartState" role="status"></p>
+    <div class="bar" id="chartBar"><i></i></div>
+    <div id="result"></div>
+    <div class="tools">
+      <button id="chartMore" hidden></button>
+      <button id="save" data-t="save" hidden>Save as a picture</button>
+      <button id="copy" data-t="copy" hidden>Copy the result</button>
+    </div>
+    <p id="next" hidden><span data-t="next1">Want something else to test?</span> <a class="library" href="https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=page-result" data-t="free2">35 free TradingView indicators</a> <span data-t="free3">open with a free FibAlgo account: order blocks, liquidity, Wyckoff and more.</span></p>
+    <details id="all" hidden>
+      <summary data-t="all">All numbers, as the Python script prints them</summary>
+      <pre id="printed"></pre>
+    </details>
+  </section>
+
+  <section class="card" id="own">
+    <h2 data-t="ownTitle">Have a rule of your own?</h2>
+    <p data-t="ownText">Pick one and change its numbers, or write your own in Python. It is counted on your chart and on the same made-up markets. Plain Python, without numpy or pandas. The code runs in your browser and isn't sent anywhere.</p>
+    <p class="pick"><label for="rules" data-t="startFrom">Start from</label> <select id="rules"></select></p>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" rows="14" aria-label="Python"></textarea>
+    <div class="tools">
+      <button class="main" id="run" data-t="run">Count my rule</button>
+      <button id="ruleMore" hidden></button>
+    </div>
+    <p id="ruleState" role="status"></p>
+    <div class="bar" id="ruleBar" hidden><i></i></div>
+    <div id="ruleResult"></div>
+  </section>
+
+  <section class="card" id="fed">
+    <h2 data-t="fedTitle">The same signals on real exchange rates since 1974</h2>
+    <p id="fedText">Nine dollar rates from the Federal Reserve. None of these calls can be told apart from luck.</p>
+    <div id="fedTable"><img src="charts/overview.svg" width="768" height="423" alt="How often nine calls about direction were right on exchange rates since 1974, next to what pure luck gives. All nine lie inside the range of luck."></div>
+    <p class="dim" data-t="fedLimit">That doesn't prove the signals useless. The Fed publishes one rate a day, so there are no intraday candles, no gold and no stocks. Your own chart is the better test.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-t="howTitle">How does it count?</h2>
+    <ul id="how">
+      <li>An indicator was right if price had moved its way 20 candles after the signal, a candlestick pattern if it had 4 candles later. Every signal counts, buy and sell. If price is exactly where it was, or the chart ends before that, the case isn't part of the percentage. The first 250 candles only warm up the averages.</li>
+      <li>The made-up markets keep the trend of your chart. Without that, almost any signal that buys would look clever on a chart that went up.</li>
+      <li>It doesn't look into the future. As a test, the page also counts shortened copies of your chart. If a signal changes because of later candles, it tells you.</li>
+      <li>Being right isn't earning money. A rule can be right half the time and still earn, if its wins are bigger than its losses. Spreads, fees and slippage are left out.</li>
+    </ul>
+    <p><a id="details" href="https://github.com/FibAlgo/technical-analysis-vs-coin-flip#on-your-own-chart" data-t="details">The code, and seven studies on exchange rates</a></p>
+    <p><span data-t="ict1">Order blocks, liquidity sweeps or killzones instead?</span> <a id="ict" href="https://fibalgo.github.io/smart-money-concepts-backtest/" data-t="ict2">The ICT / SMC page takes the same file.</a></p>
+  </section>
+</main>
+<footer>
+  <p><a class="library" href="https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=page" data-t="free2">35 free TradingView indicators</a> <span data-t="free3">open with a free FibAlgo account: order blocks, liquidity, Wyckoff and more.</span></p>
+  <p class="dim"><small data-t="legal">No trading advice. Not affiliated with TradingView, MetaQuotes or Binance. Rates: Federal Reserve H.10, calculations by FibAlgo.</small></p>
+</footer>
+</div>
+<noscript><p class="wrap">This page needs JavaScript. The same script also runs on the command line: github.com/FibAlgo/technical-analysis-vs-coin-flip</p></noscript>
+</body>
+</html>

@@ -24,6 +24,12 @@ def middle(price):
     return [(day, 1) for day in range(10, len(price) - 10) if price[day] == min(price[day - 10:day + 11])]
 
 
+def fading(price):
+    '''A rule that calls a high ten days later, as it should, but takes the call back if a higher one follows soon'''
+    tops = [day for day in range(10, len(price) - 10) if price[day] == max(price[day - 10:day + 11])]
+    return [(day + 10, -1) for day, after in zip(tops, tops[1:] + [None]) if after is None or after - day > 40 or price[after] < price[day]]
+
+
 for seed in range(6):
     rng = random.Random(seed)
     price = [round(1e8 * math.exp(p)) for p in accumulate(rng.gauss(0, 0.006) for _ in range(1500))]
@@ -31,6 +37,7 @@ for seed in range(6):
     assert ours == sorted((day, side) for which, day, side in indicator_count.signals(price)[0] if which == 3), 'RSI differs from indicator_count.py'
     assert not your_rule.peeks(your_rule.rule, price), 'an honest rule was called a peeking one'
     assert your_rule.peeks(tomorrow, price) and your_rule.peeks(middle, price), 'a peeking rule was not noticed'
+    assert your_rule.peeks(fading, price), 'a rule that takes calls back was not noticed'
 
 your_rule.prepare({'MADEUP': [('%05d' % i, 1 + i / 1000) for i in range(400)]})
 your_rule.rule = lambda price: [(day, 1) for day in range(300, 390)]
@@ -65,6 +72,7 @@ FILES = {
     'TradingView, ISO time': ('time,open,high,low,close\n' + rows(lambda t: t.astimezone(new_york).isoformat()), 'utf-8'),
     'MetaTrader 5': ('<DATE>\t<TIME>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\n' + rows(lambda t: t.strftime('%Y.%m.%d\t%H:%M:%S'), '\t'), 'utf-16'),
     'no header, decimal commas': (rows(lambda t: t.strftime('%Y-%m-%d %H:%M'), ';').replace('.', ','), 'utf-8'),
+    'Dukascopy': ('Gmt time,Open,High,Low,Close,Volume\n' + rows(lambda t: t.strftime('%d.%m.%Y %H:%M:%S.000')).replace('\n', ',12.5\n') + ',12.5', 'utf-8'),
 }
 with tempfile.TemporaryDirectory() as folder:
     path = os.path.join(folder, 'chart.csv')
@@ -73,6 +81,19 @@ with tempfile.TemporaryDirectory() as folder:
             file.write(text.encode(coding))
         got, bad = read_candles(path)
         assert got == [(t, *c) for t, c in zip(hours, made)] and not bad, name
+    days = [(datetime(2020, 1, 1, tzinfo=timezone.utc) + timedelta(days=i), *(round(3000 * x, 2) for x in c)) for i, c in enumerate(made)]
+    for name, head, line in (('Nasdaq', 'Date,Close/Last,Volume,Open,High,Low', '{0:%m/%d/%Y},${4:.2f},1200,${1:.2f},${2:.2f},${3:.2f}'),
+                             ('investing.com', '"Date","Price","Open","High","Low","Vol.","Change %"', '"{0:%m/%d/%Y}","{4:,.2f}","{1:,.2f}","{2:,.2f}","{3:,.2f}","1.2K","0.1%"')):
+        with open(path, 'w') as file:  # the newest day comes first
+            file.write('\n'.join([head] + [line.format(*day) for day in reversed(days)]))
+        assert read_candles(path) == (days, 0), name
+    for name, coding, head, line in (('AkShare', 'utf-8', '日期,股票代码,开盘,收盘,最高,最低,成交量', '{0:%Y-%m-%d},000001,{1:.2f},{4:.2f},{2:.2f},{3:.2f},1200'),
+                                     ('AkShare, saved by Excel in China', 'gb18030', '日期,开盘,收盘,最高,最低', '{0:%Y/%m/%d},{1:.2f},{4:.2f},{2:.2f},{3:.2f}'),
+                                     ('Tushare', 'utf-8', 'ts_code,trade_date,open,high,low,close,pre_close', '000001.SZ,{0:%Y%m%d},{1:.2f},{2:.2f},{3:.2f},{4:.2f},1'),
+                                     ('BaoStock', 'utf-8', 'date,code,open,high,low,close,volume', '{0:%Y-%m-%d},sz.000001,{1:.2f},{2:.2f},{3:.2f},{4:.2f},1')):
+        with open(path, 'wb') as file:
+            file.write('\n'.join([head] + [line.format(*day) for day in days]).encode(coding))
+        assert read_candles(path) == (days, 0), name
     with open(path, 'w') as file:
         file.write('time,open,high,low,close\n' + rows(lambda t: t.strftime('%Y-%m-%d %H:%M')) + '\n2026-01-01,1,0.5,2,1\n')
     assert read_candles(path)[1] == 1, 'a high below its low makes no candle'
@@ -83,7 +104,9 @@ def market(made):
     return your_rule.MARKET[0][0]
 
 
-sides, moves, turned, _ = market(made)
+sides, moves, turned, _, step = market(made)
+assert step == 1000 and all(not price % step for side in sides for price in side), 'the price step of the file is 0.00001'
+assert all(not price % step for number in range(1, 5) for side in next(your_rule.market(number)) for price in side), 'coin-flip prices must keep to it'
 same = your_rule.flipped(sides, moves, turned, [1] * len(moves[0]))
 assert all(abs(a - b) <= 2 for one, other in zip(same, sides) for a, b in zip(one, other)), 'a coin that turns nothing must leave the chart alone'
 for seed in range(4):
@@ -100,7 +123,13 @@ def top(price, high, low):
     return [(day, -1) for day in range(20, len(price)) if high[day] == max(high[day - 20:day + 5])]
 
 
-assert your_rule.needs(breakout) == 3 and your_rule.needs(lambda price, length=14: []) == 1
+assert your_rule.wants(breakout) == [0, 1, 2] and your_rule.wants(lambda price, length=14: []) == [0] and your_rule.wants(lambda low, close: []) == [2, 0]
+try:
+    your_rule.wants(lambda price, volume: [])
+except ValueError as problem:
+    assert 'volume' in str(problem)
+else:
+    raise AssertionError('a rule that asks for volume must be told that there is none')
 assert not your_rule.peeks(breakout, *sides[:3]) and your_rule.peeks(top, *sides[:3])
 
 your_rule.rule, above = breakout, 0
@@ -116,4 +145,11 @@ for t, (o, h, l, c) in enumerate(made[1:], 1):
     start, end = (heikin[-1][1] + heikin[-1][4]) / 2, (o + h + l + c) / 4
     heikin.append((t, start, max(h, start, end), min(l, start, end), end))
 assert your_rule.heikin_ashi(heikin) and not your_rule.heikin_ashi([(t, *c) for t, c in enumerate(made)])
+days = [(datetime(2020, 1, 1) + timedelta(days=t), *c) for t, c in enumerate(made)]
+halved = days[:700] + [(t, *(x / 4 for x in c)) for t, *c in days[700:]]  # a stock split, four for one
+assert your_rule.split(halved)[0] == days[700][0].date() and round(your_rule.split(halved)[1]) in (-76, -75, -74) and not your_rule.split(days)
+your_rule.prepare({'split': [(t, c, h, l, o) for t, o, h, l, c in halved]})
+with_split = your_rule.MARKET[0][0][2][0]
+your_rule.prepare({'no split': [(t, c, h, l, o) for t, o, h, l, c in days]})
+assert sum(abs(a - b) > 1e8 for a, b in zip(with_split, your_rule.MARKET[0][0][2][0])) == 1, 'a split must not change the trend'
 print('All checks passed')
