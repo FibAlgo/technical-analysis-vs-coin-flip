@@ -1,0 +1,832 @@
+$ python streak_study.py sample=main until=2026-12-18 sims=1000 seed=607
+{
+ "sample": "main",
+ "days": 7012,
+ "first": "1999-01-04",
+ "last": "2026-12-18",
+ "second_half_from": "2012-12-10",
+ "all": {
+  "combinations": 54,
+  "trades": 9197,
+  "loss_rate": 0.5713,
+  "longest": 8.5926,
+  "longest_expected": 8.6959,
+  "loss_after_loss": 0.5881,
+  "loss_after_loss_expected": 0.5962,
+  "drift": 1.062,
+  "limit_passed": 4,
+  "limit_passed_expected": 2.0043,
+  "streaks_3": 721,
+  "streaks_3_expected": 722.3238,
+  "streaks_5": 265,
+  "streaks_5_expected": 273.0442,
+  "streaks_7": 98,
+  "streaks_7_expected": 107.2916,
+  "streaks_10": 19,
+  "streaks_10_expected": 26.7469
+ },
+ "low_p": {
+  "seen": 1,
+  "expected_by_luck": 2.0518,
+  "of": 54
+ },
+ "by_rule": {
+  "MA 10/50": {
+   "combinations": 9,
+   "trades": 1709,
+   "loss_rate": 0.636,
+   "longest": 9.0,
+   "longest_expected": 10.0842,
+   "loss_after_loss": 0.6237,
+   "loss_after_loss_expected": 0.6346,
+   "drift": 0.8114,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.3504,
+   "streaks_3": 166,
+   "streaks_3_expected": 160.644,
+   "streaks_5": 64,
+   "streaks_5_expected": 63.7656,
+   "streaks_7": 22,
+   "streaks_7_expected": 25.0647,
+   "streaks_10": 2,
+   "streaks_10_expected": 6.0614
+  },
+  "MA 20/100": {
+   "combinations": 9,
+   "trades": 872,
+   "loss_rate": 0.6869,
+   "longest": 9.2222,
+   "longest_expected": 10.0079,
+   "loss_after_loss": 0.6768,
+   "loss_after_loss_expected": 0.6851,
+   "drift": 1.4875,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.375,
+   "streaks_3": 90,
+   "streaks_3_expected": 89.4781,
+   "streaks_5": 40,
+   "streaks_5_expected": 41.0599,
+   "streaks_7": 18,
+   "streaks_7_expected": 18.6205,
+   "streaks_10": 5,
+   "streaks_10_expected": 5.5509
+  },
+  "MA 50/200": {
+   "combinations": 9,
+   "trades": 363,
+   "loss_rate": 0.6281,
+   "longest": 6.7778,
+   "longest_expected": 6.5047,
+   "loss_after_loss": 0.6384,
+   "loss_after_loss_expected": 0.6256,
+   "drift": 1.5781,
+   "limit_passed": 2,
+   "limit_passed_expected": 0.3562,
+   "streaks_3": 36,
+   "streaks_3_expected": 33.5533,
+   "streaks_5": 12,
+   "streaks_5_expected": 12.4156,
+   "streaks_7": 3,
+   "streaks_7_expected": 4.4465,
+   "streaks_10": 1,
+   "streaks_10_expected": 0.8652
+  },
+  "Channel 20/10": {
+   "combinations": 9,
+   "trades": 2789,
+   "loss_rate": 0.6285,
+   "longest": 12.4444,
+   "longest_expected": 10.9208,
+   "loss_after_loss": 0.6124,
+   "loss_after_loss_expected": 0.6276,
+   "drift": 0.4513,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.3392,
+   "streaks_3": 250,
+   "streaks_3_expected": 257.7639,
+   "streaks_5": 88,
+   "streaks_5_expected": 100.6285,
+   "streaks_7": 36,
+   "streaks_7_expected": 39.0477,
+   "streaks_10": 9,
+   "streaks_10_expected": 9.3307
+  },
+  "Channel 55/20": {
+   "combinations": 9,
+   "trades": 1179,
+   "loss_rate": 0.6489,
+   "longest": 8.7778,
+   "longest_expected": 9.6159,
+   "loss_after_loss": 0.6285,
+   "loss_after_loss_expected": 0.6475,
+   "drift": 1.1073,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.3545,
+   "streaks_3": 107,
+   "streaks_3_expected": 113.5126,
+   "streaks_5": 50,
+   "streaks_5_expected": 46.7212,
+   "streaks_7": 18,
+   "streaks_7_expected": 19.0682,
+   "streaks_10": 2,
+   "streaks_10_expected": 4.8947
+  },
+  "Fade 20 days, 2 sd": {
+   "combinations": 9,
+   "trades": 2285,
+   "loss_rate": 0.3597,
+   "longest": 5.3333,
+   "longest_expected": 5.0417,
+   "loss_after_loss": 0.3744,
+   "loss_after_loss_expected": 0.3583,
+   "drift": 0.9365,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.229,
+   "streaks_3": 72,
+   "streaks_3_expected": 67.372,
+   "streaks_5": 11,
+   "streaks_5_expected": 8.4534,
+   "streaks_7": 1,
+   "streaks_7_expected": 1.0441,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.044
+  }
+ },
+ "limit_passed_by": [
+  {
+   "rule": "MA 50/200",
+   "currency": "NZD",
+   "first_trades": 21,
+   "first_rate": 0.4762,
+   "second_trades": 30,
+   "second_rate": 0.7667,
+   "drift": 4.564,
+   "limit": 8,
+   "chance": 0.0329,
+   "longest": 11,
+   "passed": true
+  },
+  {
+   "rule": "MA 50/200",
+   "currency": "SEK",
+   "first_trades": 14,
+   "first_rate": 0.2143,
+   "second_trades": 22,
+   "second_rate": 0.6818,
+   "drift": 7.4805,
+   "limit": 4,
+   "chance": 0.0316,
+   "longest": 6,
+   "passed": true
+  },
+  {
+   "rule": "Channel 20/10",
+   "currency": "NOK",
+   "first_trades": 146,
+   "first_rate": 0.6164,
+   "second_trades": 153,
+   "second_rate": 0.6275,
+   "drift": 0.0385,
+   "limit": 15,
+   "chance": 0.0375,
+   "longest": 17,
+   "passed": true
+  },
+  {
+   "rule": "Fade 20 days, 2 sd",
+   "currency": "SEK",
+   "first_trades": 122,
+   "first_rate": 0.3852,
+   "second_trades": 121,
+   "second_rate": 0.4132,
+   "drift": 0.1983,
+   "limit": 8,
+   "chance": 0.0337,
+   "longest": 8,
+   "passed": true
+  }
+ ],
+ "shuffled_markets": {
+  "count": 1000,
+  "longest_ratio": {
+   "real": 0.9881,
+   "mean": 0.9989,
+   "middle_95_percent": [
+    0.9195,
+    1.0912
+   ],
+   "share_at_or_above_real": 0.58
+  },
+  "loss_after_loss_gap": {
+   "real": -0.0081,
+   "mean": 0.0001,
+   "middle_95_percent": [
+    -0.0116,
+    0.0104
+   ],
+   "share_at_or_above_real": 0.923
+  },
+  "drift": {
+   "real": 1.062,
+   "mean": 1.0102,
+   "middle_95_percent": [
+    0.5902,
+    1.6274
+   ],
+   "share_at_or_above_real": 0.369
+  },
+  "limit_passed": {
+   "real": 4,
+   "mean": 3.222,
+   "middle_95_percent": [
+    0,
+    8
+   ],
+   "share_at_or_above_real": 0.388
+  },
+  "streaks_3_ratio": {
+   "real": 0.9982,
+   "mean": 1.0001,
+   "middle_95_percent": [
+    0.9623,
+    1.0398
+   ],
+   "share_at_or_above_real": 0.531
+  },
+  "streaks_5_ratio": {
+   "real": 0.9705,
+   "mean": 0.9997,
+   "middle_95_percent": [
+    0.922,
+    1.0814
+   ],
+   "share_at_or_above_real": 0.764
+  },
+  "streaks_7_ratio": {
+   "real": 0.9134,
+   "mean": 0.9958,
+   "middle_95_percent": [
+    0.8331,
+    1.1671
+   ],
+   "share_at_or_above_real": 0.843
+  },
+  "streaks_10_ratio": {
+   "real": 0.7104,
+   "mean": 0.9926,
+   "middle_95_percent": [
+    0.6411,
+    1.3803
+   ],
+   "share_at_or_above_real": 0.934
+  }
+ },
+ "seconds": 449.0
+}
+
+$ python streak_study.py sample=other until=2026-12-18 sims=1000 seed=607
+{
+ "sample": "other",
+ "days": 7008,
+ "first": "1999-01-04",
+ "last": "2026-12-18",
+ "second_half_from": "2012-12-12",
+ "all": {
+  "combinations": 48,
+  "trades": 7528,
+  "loss_rate": 0.557,
+  "longest": 7.4583,
+  "longest_expected": 7.8126,
+  "loss_after_loss": 0.5607,
+  "loss_after_loss_expected": 0.5747,
+  "drift": 0.9463,
+  "limit_passed": 3,
+  "limit_passed_expected": 1.7734,
+  "streaks_3": 564,
+  "streaks_3_expected": 566.6825,
+  "streaks_5": 171,
+  "streaks_5_expected": 196.2419,
+  "streaks_7": 61,
+  "streaks_7_expected": 71.7992,
+  "streaks_10": 14,
+  "streaks_10_expected": 16.8467
+ },
+ "low_p": {
+  "seen": 0,
+  "expected_by_luck": 1.644,
+  "of": 48
+ },
+ "by_rule": {
+  "MA 10/50": {
+   "combinations": 8,
+   "trades": 1398,
+   "loss_rate": 0.6323,
+   "longest": 8.75,
+   "longest_expected": 9.7805,
+   "loss_after_loss": 0.6226,
+   "loss_after_loss_expected": 0.6341,
+   "drift": 1.6512,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.3248,
+   "streaks_3": 134,
+   "streaks_3_expected": 128.982,
+   "streaks_5": 50,
+   "streaks_5_expected": 51.5249,
+   "streaks_7": 19,
+   "streaks_7_expected": 20.8088,
+   "streaks_10": 5,
+   "streaks_10_expected": 5.4371
+  },
+  "MA 20/100": {
+   "combinations": 8,
+   "trades": 687,
+   "loss_rate": 0.6026,
+   "longest": 7.25,
+   "longest_expected": 7.6085,
+   "loss_after_loss": 0.5837,
+   "loss_after_loss_expected": 0.6044,
+   "drift": 0.3998,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.3058,
+   "streaks_3": 58,
+   "streaks_3_expected": 59.1543,
+   "streaks_5": 20,
+   "streaks_5_expected": 21.2595,
+   "streaks_7": 8,
+   "streaks_7_expected": 7.7272,
+   "streaks_10": 2,
+   "streaks_10_expected": 1.7133
+  },
+  "MA 50/200": {
+   "combinations": 8,
+   "trades": 300,
+   "loss_rate": 0.5933,
+   "longest": 6.0,
+   "longest_expected": 5.7152,
+   "loss_after_loss": 0.5829,
+   "loss_after_loss_expected": 0.5946,
+   "drift": 0.4134,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.2758,
+   "streaks_3": 21,
+   "streaks_3_expected": 25.1649,
+   "streaks_5": 8,
+   "streaks_5_expected": 8.4904,
+   "streaks_7": 4,
+   "streaks_7_expected": 2.8335,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.5194
+  },
+  "Channel 20/10": {
+   "combinations": 8,
+   "trades": 2286,
+   "loss_rate": 0.6085,
+   "longest": 10.125,
+   "longest_expected": 10.1763,
+   "loss_after_loss": 0.598,
+   "loss_after_loss_expected": 0.6105,
+   "drift": 0.9266,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.3116,
+   "streaks_3": 209,
+   "streaks_3_expected": 200.054,
+   "streaks_5": 56,
+   "streaks_5_expected": 74.4778,
+   "streaks_7": 18,
+   "streaks_7_expected": 28.1497,
+   "streaks_10": 5,
+   "streaks_10_expected": 6.7416
+  },
+  "Channel 55/20": {
+   "combinations": 8,
+   "trades": 947,
+   "loss_rate": 0.5913,
+   "longest": 7.625,
+   "longest_expected": 7.9843,
+   "loss_after_loss": 0.5888,
+   "loss_after_loss_expected": 0.5951,
+   "drift": 0.9671,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.2731,
+   "streaks_3": 77,
+   "streaks_3_expected": 79.0036,
+   "streaks_5": 27,
+   "streaks_5_expected": 27.8983,
+   "streaks_7": 12,
+   "streaks_7_expected": 10.086,
+   "streaks_10": 2,
+   "streaks_10_expected": 2.2707
+  },
+  "Fade 20 days, 2 sd": {
+   "combinations": 8,
+   "trades": 1910,
+   "loss_rate": 0.401,
+   "longest": 5.0,
+   "longest_expected": 5.6108,
+   "loss_after_loss": 0.3837,
+   "loss_after_loss_expected": 0.4058,
+   "drift": 1.3194,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.2823,
+   "streaks_3": 65,
+   "streaks_3_expected": 74.3236,
+   "streaks_5": 10,
+   "streaks_5_expected": 12.5911,
+   "streaks_7": 0,
+   "streaks_7_expected": 2.194,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.1647
+  }
+ },
+ "limit_passed_by": [
+  {
+   "rule": "MA 50/200",
+   "currency": "KRW",
+   "first_trades": 17,
+   "first_rate": 0.5294,
+   "second_trades": 19,
+   "second_rate": 0.7368,
+   "drift": 1.6733,
+   "limit": 8,
+   "chance": 0.038,
+   "longest": 8,
+   "passed": true
+  },
+  {
+   "rule": "Channel 20/10",
+   "currency": "ZAR",
+   "first_trades": 146,
+   "first_rate": 0.6644,
+   "second_trades": 159,
+   "second_rate": 0.717,
+   "drift": 0.9876,
+   "limit": 17,
+   "chance": 0.0458,
+   "longest": 19,
+   "passed": true
+  },
+  {
+   "rule": "Channel 55/20",
+   "currency": "INR",
+   "first_trades": 52,
+   "first_rate": 0.4615,
+   "second_trades": 53,
+   "second_rate": 0.6038,
+   "drift": 2.1335,
+   "limit": 9,
+   "chance": 0.0233,
+   "longest": 10,
+   "passed": true
+  }
+ ],
+ "shuffled_markets": {
+  "count": 1000,
+  "longest_ratio": {
+   "real": 0.9547,
+   "mean": 0.9968,
+   "middle_95_percent": [
+    0.9183,
+    1.085
+   ],
+   "share_at_or_above_real": 0.828
+  },
+  "loss_after_loss_gap": {
+   "real": -0.014,
+   "mean": -0.001,
+   "middle_95_percent": [
+    -0.0124,
+    0.0092
+   ],
+   "share_at_or_above_real": 0.988
+  },
+  "drift": {
+   "real": 0.9463,
+   "mean": 1.0061,
+   "middle_95_percent": [
+    0.5873,
+    1.5651
+   ],
+   "share_at_or_above_real": 0.563
+  },
+  "limit_passed": {
+   "real": 3,
+   "mean": 2.732,
+   "middle_95_percent": [
+    0,
+    7
+   ],
+   "share_at_or_above_real": 0.511
+  },
+  "streaks_3_ratio": {
+   "real": 0.9953,
+   "mean": 0.9987,
+   "middle_95_percent": [
+    0.9562,
+    1.0382
+   ],
+   "share_at_or_above_real": 0.563
+  },
+  "streaks_5_ratio": {
+   "real": 0.8714,
+   "mean": 0.9978,
+   "middle_95_percent": [
+    0.9194,
+    1.0774
+   ],
+   "share_at_or_above_real": 0.999
+  },
+  "streaks_7_ratio": {
+   "real": 0.8496,
+   "mean": 0.9983,
+   "middle_95_percent": [
+    0.8368,
+    1.1553
+   ],
+   "share_at_or_above_real": 0.961
+  },
+  "streaks_10_ratio": {
+   "real": 0.831,
+   "mean": 0.9846,
+   "middle_95_percent": [
+    0.6011,
+    1.3436
+   ],
+   "share_at_or_above_real": 0.778
+  }
+ },
+ "seconds": 309.6
+}
+
+$ python streak_study.py sample=early until=2026-12-18 sims=1000 seed=607
+{
+ "sample": "early",
+ "days": 3477,
+ "first": "1985-03-04",
+ "last": "1998-12-31",
+ "second_half_from": "1992-02-05",
+ "all": {
+  "combinations": 48,
+  "trades": 3601,
+  "loss_rate": 0.5504,
+  "longest": 5.9583,
+  "longest_expected": 6.3297,
+  "loss_after_loss": 0.5309,
+  "loss_after_loss_expected": 0.5634,
+  "drift": 1.0611,
+  "limit_passed": 3,
+  "limit_passed_expected": 1.5313,
+  "streaks_3": 252,
+  "streaks_3_expected": 266.3135,
+  "streaks_5": 82,
+  "streaks_5_expected": 86.2006,
+  "streaks_7": 20,
+  "streaks_7_expected": 28.8357,
+  "streaks_10": 5,
+  "streaks_10_expected": 5.7823
+ },
+ "low_p": {
+  "seen": 0,
+  "expected_by_luck": 1.7184,
+  "of": 48
+ },
+ "by_rule": {
+  "MA 10/50": {
+   "combinations": 8,
+   "trades": 658,
+   "loss_rate": 0.6018,
+   "longest": 6.75,
+   "longest_expected": 7.4342,
+   "loss_after_loss": 0.5806,
+   "loss_after_loss_expected": 0.6036,
+   "drift": 0.9864,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.2855,
+   "streaks_3": 59,
+   "streaks_3_expected": 56.7129,
+   "streaks_5": 18,
+   "streaks_5_expected": 20.3011,
+   "streaks_7": 4,
+   "streaks_7_expected": 7.2761,
+   "streaks_10": 1,
+   "streaks_10_expected": 1.5481
+  },
+  "MA 20/100": {
+   "combinations": 8,
+   "trades": 325,
+   "loss_rate": 0.6031,
+   "longest": 5.25,
+   "longest_expected": 6.0563,
+   "loss_after_loss": 0.5183,
+   "loss_after_loss_expected": 0.6018,
+   "drift": 1.351,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.2836,
+   "streaks_3": 23,
+   "streaks_3_expected": 28.1081,
+   "streaks_5": 11,
+   "streaks_5_expected": 9.67,
+   "streaks_7": 2,
+   "streaks_7_expected": 3.2556,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.5892
+  },
+  "MA 50/200": {
+   "combinations": 8,
+   "trades": 133,
+   "loss_rate": 0.6391,
+   "longest": 4.5,
+   "longest_expected": 4.6262,
+   "loss_after_loss": 0.6076,
+   "loss_after_loss_expected": 0.6184,
+   "drift": 0.6406,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.1511,
+   "streaks_3": 11,
+   "streaks_3_expected": 12.9317,
+   "streaks_5": 4,
+   "streaks_5_expected": 3.8883,
+   "streaks_7": 0,
+   "streaks_7_expected": 0.8849,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.0524
+  },
+  "Channel 20/10": {
+   "combinations": 8,
+   "trades": 1092,
+   "loss_rate": 0.6053,
+   "longest": 8.875,
+   "longest_expected": 8.6566,
+   "loss_after_loss": 0.5725,
+   "loss_after_loss_expected": 0.607,
+   "drift": 0.5607,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.314,
+   "streaks_3": 91,
+   "streaks_3_expected": 94.8226,
+   "streaks_5": 28,
+   "streaks_5_expected": 34.6309,
+   "streaks_7": 11,
+   "streaks_7_expected": 12.7988,
+   "streaks_10": 4,
+   "streaks_10_expected": 2.9316
+  },
+  "Channel 55/20": {
+   "combinations": 8,
+   "trades": 463,
+   "loss_rate": 0.581,
+   "longest": 5.75,
+   "longest_expected": 6.3941,
+   "loss_after_loss": 0.572,
+   "loss_after_loss_expected": 0.5778,
+   "drift": 1.6605,
+   "limit_passed": 1,
+   "limit_passed_expected": 0.2594,
+   "streaks_3": 38,
+   "streaks_3_expected": 37.8561,
+   "streaks_5": 15,
+   "streaks_5_expected": 12.0413,
+   "streaks_7": 3,
+   "streaks_7_expected": 3.7308,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.6068
+  },
+  "Fade 20 days, 2 sd": {
+   "combinations": 8,
+   "trades": 930,
+   "loss_rate": 0.4032,
+   "longest": 4.625,
+   "longest_expected": 4.8106,
+   "loss_after_loss": 0.368,
+   "loss_after_loss_expected": 0.4023,
+   "drift": 1.1672,
+   "limit_passed": 0,
+   "limit_passed_expected": 0.2378,
+   "streaks_3": 30,
+   "streaks_3_expected": 35.882,
+   "streaks_5": 6,
+   "streaks_5_expected": 5.6691,
+   "streaks_7": 0,
+   "streaks_7_expected": 0.8895,
+   "streaks_10": 0,
+   "streaks_10_expected": 0.0543
+  }
+ },
+ "limit_passed_by": [
+  {
+   "rule": "MA 20/100",
+   "currency": "NZD",
+   "first_trades": 19,
+   "first_rate": 0.3684,
+   "second_trades": 14,
+   "second_rate": 0.5714,
+   "drift": 1.3398,
+   "limit": 5,
+   "chance": 0.0451,
+   "longest": 5,
+   "passed": true
+  },
+  {
+   "rule": "MA 50/200",
+   "currency": "CAD",
+   "first_trades": 6,
+   "first_rate": 0.5,
+   "second_trades": 5,
+   "second_rate": 1.0,
+   "drift": 3.4375,
+   "limit": 5,
+   "chance": 0.0312,
+   "longest": 5,
+   "passed": true
+  },
+  {
+   "rule": "Channel 55/20",
+   "currency": "GBP",
+   "first_trades": 25,
+   "first_rate": 0.48,
+   "second_trades": 33,
+   "second_rate": 0.7273,
+   "drift": 3.6941,
+   "limit": 8,
+   "chance": 0.0391,
+   "longest": 8,
+   "passed": true
+  }
+ ],
+ "shuffled_markets": {
+  "count": 1000,
+  "longest_ratio": {
+   "real": 0.9413,
+   "mean": 0.9966,
+   "middle_95_percent": [
+    0.9132,
+    1.1084
+   ],
+   "share_at_or_above_real": 0.878
+  },
+  "loss_after_loss_gap": {
+   "real": -0.0325,
+   "mean": -0.0006,
+   "middle_95_percent": [
+    -0.0164,
+    0.0151
+   ],
+   "share_at_or_above_real": 1.0
+  },
+  "drift": {
+   "real": 1.0611,
+   "mean": 1.0342,
+   "middle_95_percent": [
+    0.6027,
+    1.6801
+   ],
+   "share_at_or_above_real": 0.418
+  },
+  "limit_passed": {
+   "real": 3,
+   "mean": 3.381,
+   "middle_95_percent": [
+    0,
+    8
+   ],
+   "share_at_or_above_real": 0.614
+  },
+  "streaks_3_ratio": {
+   "real": 0.9463,
+   "mean": 1.001,
+   "middle_95_percent": [
+    0.9404,
+    1.0612
+   ],
+   "share_at_or_above_real": 0.962
+  },
+  "streaks_5_ratio": {
+   "real": 0.9513,
+   "mean": 0.9975,
+   "middle_95_percent": [
+    0.8829,
+    1.1143
+   ],
+   "share_at_or_above_real": 0.773
+  },
+  "streaks_7_ratio": {
+   "real": 0.6936,
+   "mean": 0.9904,
+   "middle_95_percent": [
+    0.7565,
+    1.2479
+   ],
+   "share_at_or_above_real": 0.991
+  },
+  "streaks_10_ratio": {
+   "real": 0.8647,
+   "mean": 0.9815,
+   "middle_95_percent": [
+    0.4722,
+    1.5667
+   ],
+   "share_at_or_above_real": 0.638
+  }
+ },
+ "seconds": 112.3
+}
+

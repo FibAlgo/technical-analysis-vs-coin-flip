@@ -1,0 +1,44 @@
+# Brings the scripts and charts of the guides here. With "count" it also runs every study and keeps what it prints in results/.
+name: update
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Run the full counts too (about an hour)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install numpy scipy
+      - run: python .github/update.py
+      - run: bash tests/all.sh
+      - name: Full counts
+        if: inputs.count
+        run: |
+          rm -rf results && mkdir results
+          keep() { file=results/$1.txt; shift; echo "\$ python $*" >> $file; python "$@" >> $file; echo >> $file; }
+          keep chart_pattern_count chart_pattern_count.py k=all era=yes & chart=$!
+          keep candle_count candle_count.py
+          keep volatility_clusters volatility_clusters.py until=2026-12-18 shuffles=1000
+          for sample in main other early; do keep streak_study streak_study.py sample=$sample until=2026-12-18 sims=1000 seed=607; done
+          wait $chart
+          keep indicator_count indicator_count.py years=yes
+          keep your_rule your_rule.py
+          keep ai_seen_vs_new ai_seen_vs_new.py
+      - name: Save
+        run: |
+          git config user.name FibAlgo
+          git config user.email 176528121+FibAlgo@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || git commit -m "${{ inputs.count && 'What the studies print' || 'Scripts and charts from the guides' }}"
+          git pull --rebase --quiet
+          git push

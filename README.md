@@ -1,0 +1,125 @@
+# Technical analysis vs a coin flip
+
+**English** · [简体中文](README.zh-CN.md)
+
+[![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
+
+Does RSI call the direction better than a coin? Do candlestick patterns, chart patterns, a small machine learning model?
+
+Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar (17 in study 5), going back to 1974, up to 18 December 2026. Then it repeats the count in 200 to 2,000 markets made by chance. In studies 1 to 4 a coin decides the direction of every day, in studies 5 and 6 the order is shuffled. If the real result lies inside the range that chance reaches, it can't be told apart from luck.
+
+<img src="charts/overview.svg" width="720" alt="How often nine calls about direction were right, next to the range of coin-flip markets. All nine lie inside the range.">
+
+Blue dot: the real market. Grey bar: where 95% of the coin-flip markets ended up. Indicators and chart patterns are judged 20 trading days after the signal, candlesticks after four weeks, the AI model after four days.
+
+**None of these nine could be told apart from luck.** The two clearest results outside the range of luck: big days come in groups, and four trend rules earned more than luck allows in 1975–1998, most of it before 1990, but not since.
+
+## Test your own rule
+
+```
+git clone https://github.com/FibAlgo/technical-analysis-vs-coin-flip
+cd technical-analysis-vs-coin-flip
+python your_rule.py
+```
+
+Python 3.8 or later, nothing to install. The file comes with the RSI rule of study 2, so this is what you should see after a few minutes:
+
+```
+Fed H.10, 9 currencies, 98,452 daily rates up to 2026-12-18
+2,937 signals. 20 trading days later 48.6% of them were right.
+In 95% of 1,000 coin-flip markets the same rule was right 47.0% to 53.2% of the time.
+Inside that range: this cannot be told apart from luck.
+```
+
+Then replace `rule()` in [`your_rule.py`](your_rule.py) with your own. For example, sell every new 20-day high:
+
+```python
+def rule(price):
+    # price: daily rates of one currency, oldest first. -1 says down, 1 says up
+    return [(day, -1) for day in range(20, len(price))
+            if price[day] > max(price[day - 20:day])]
+```
+
+It warns you if your rule looks at rates from after the signal.
+
+## The six studies
+
+### 1. How often is a small AI model right on days it hasn't seen?
+
+**50.3% of the time. On days it had already seen: 66.5%.** On new days, coin-flip markets give 49.7% to 50.4%. And in a market made of coin flips, where there is nothing to learn, the model still scores 66.5% on the days it has seen.
+
+<img src="charts/ai-seen-vs-new.svg" width="480" alt="Real market: 66.5% right on seen days, 50.3% on new ones. Coin-flip market: 66.5% and 50.0%.">
+
+The model looks up the 8 past days most like today and follows what most of them did (nearest neighbours). [`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [Full article](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+### 2. Do RSI, MACD, Bollinger Bands and moving averages call the direction?
+
+**Not in this count. A month after the signal, six textbook rules were right 48.6% to 52.0% of the time over all years, all inside the coin-flip range.** Up to 1998 two of them were outside it: the 20-day breakout was right 55.6% of the time (coin: 46.8% to 53.1%), the Bollinger rule only 46.1% (47.1% to 53.0%).
+
+Following the four trend rules every day earned 2.5% to 4.2% a year up to 1998, before costs and interest, when luck gives about ±2%. Since 1999 it has been −0.3% to 1.0%.
+
+<img src="charts/trend-rules.svg" width="720" alt="The yearly gain of four trend rules, added up since 1975: 89% by 1989, 100% by 1998 and 110% by 2026.">
+
+The average of the four trend rules, each year's gain added up, before costs. Grey: 95% of 1,000 coin-flip markets. Most of the gain came before 1990, a cut we chose after seeing this chart. The chart counts every year the same, the yearly figures above count every day of every currency the same, so the two don't add up exactly. [`indicator_count.py`](indicator_count.py) · [Full article](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+### 3. Do candlestick patterns work?
+
+**Four weeks later, 15 patterns on weekly candles were right in 48.8% of 4,040 cases. A coin gets 47.7% to 52.3%.** No single pattern left its own range either.
+
+<img src="charts/candlestick-patterns.svg" width="720" alt="Eight groups of candlestick patterns, each inside the range of a coin.">
+
+A candle opens at the first rate of the week and closes at the last one. Patterns that need a wick are left out, because one rate a day has no real highs and lows. [`candle_count.py`](candle_count.py) · [Full article](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+### 4. Do chart patterns work?
+
+**No single pattern beat the coin on the same question at more than one swing size. All patterns together came out slightly above the coin's range at some sizes, and we can't say why.**
+
+<img src="charts/chart-patterns.svg" width="720" alt="14 chart pattern families next to the range of a coin. Triple tops and bottoms and rectangles lie above it, the other twelve inside.">
+
+- **Has the rate moved in the breakout direction 20 trading days later?** At the main swing size, 12 of 14 families were inside the range. Triple tops and bottoms (right in 22 of 30) and rectangles were above it, but not at the smaller or larger size. Luck alone puts two or more families outside in 16% of the coin-flip markets. All together: 52.0% at the main size, inside. Without flags, which have only one size, 52.9% at the smaller size (coin: 47.8% to 52.2%) and 54.7% at the larger (45.6% to 54.3%), both just above.
+- **Does it reach the pattern's target before its stop?** Three families were above the range at the main size, none of them at another size. Luck puts three or more outside in only 4% of the markets.
+
+[`chart_pattern_count.py`](chart_pattern_count.py) · [Full article](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+### 5. Do losing trades come in streaks?
+
+**No. If anything, a little less often than luck would have it.** 20,326 simulated trades of six textbook rules in 17 currencies had 1,537 streaks of three or more losses. In random order, the same trades average 1,555. Longer streaks fell further behind: 179 of seven or more, against 208.
+
+<img src="charts/losing-streaks.svg" width="720" alt="Losing streaks counted and in random order. 3 or more: 1,537 and 1,555. 5 or more: 518 and 555. 7 or more: 179 and 208. 10 or more: 38 and 49.">
+
+[`streak_study.py`](streak_study.py) · [Full article](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+### 6. Does a big day bring another big day?
+
+**Yes. After one of the 25 biggest days of the last 250, the next day was that big again 16.6% of the time. In random order it would be 10.0%.** It says nothing about direction: the next day went the same way 49.9% of the time.
+
+<img src="charts/volatility.svg" width="480" alt="209 weeks of EUR/USD in real order and shuffled. In real order the widest weeks stand in two groups.">
+
+The same 209 weeks of EUR/USD, 2007 to 2010, in real order (top) and shuffled (bottom). The 21 widest are gold. [`volatility_clusters.py`](volatility_clusters.py) · [Full article](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip)
+
+## Run the studies
+
+`python indicator_count.py` prints the tables of study 2, and the other scripts work the same way. Only `ai_seen_vs_new.py` needs `pip install numpy scipy`. Every script loads the rates itself and takes a few minutes, some of them longer. The options and the exact rules stand at the top of each file. What the scripts printed for us is in [`results/`](results), so you can compare. `bash tests/all.sh` runs all checks.
+
+## How the coin works
+
+- Every daily move keeps its real size. One coin a day decides whether all nine currencies keep that day's direction or all turn around. Quiet and wild times stay where they were, and so do the links between the currencies.
+- Then the same count runs again: in 1,000 such markets for the indicators, 2,000 for the patterns, 200 for the AI model. The middle 95% are the grey bar.
+- Studies 5 and 6 shuffle the order of the trades or days instead.
+- The rules of studies 2, 3 and 4 were written down before the first count.
+
+## What this can't tell you
+
+- **Small edges can hide.** "Can't be told apart from luck" is not "proven useless". Most of these ranges are wide enough to hide an edge of one or two percentage points. For a single chart pattern, even five points or more can hide.
+- **Only currencies, one rate a day.** No stocks, no crypto, nothing within the day, and no highs, lows or volume.
+- **Being right isn't earning money.** Apart from the trend rules in study 2, the numbers above say how often something was right, not what it earned.
+
+## Data and licence
+
+Rates: Board of Governors of the Federal Reserve System, Foreign Exchange Rates, H.10. Some scripts can also use the euro reference rates of the European Central Bank. The scripts download them, no rates are stored here. All counts and percentages are our own calculations. Code: [MIT](LICENSE). Nothing here is trading advice.
+
+Found a mistake? Please open an issue.
+
+---
+
+Made by [FibAlgo](https://fibalgo.com/?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip). We also publish [open-source TradingView indicators](https://github.com/FibAlgo/free-tradingview-indicators).

@@ -1,0 +1,49 @@
+$ python volatility_clusters.py until=2026-12-18 shuffles=1000
+Fed H.10, moves from 1974-01-03 to 2026-12-18, 9 currencies, 96193 days judged, 9879 big days
+
+The day after a big day
+  is big too                          16.6% of 9879   random order, 1000 shuffles: 10.0% (9.3 to 10.6)
+  is smaller than an ordinary day     42.5% of 9879   random order, 1000 shuffles: 49.9% (48.8 to 51.1)
+  moves in the same direction         49.9% of 9774   random order, 1000 shuffles: 50.0% (48.7 to 51.3)
+  big too, by currency: GBP 17.4%, JPY 16.9%, CHF 15.7%, CAD 18.0%, AUD 18.0%, NZD 16.2%, SEK 13.3%, NOK 17.3%, EUR 14.6%
+
+Is one big day enough? Next day big too
+  big day after a busy month          20.1% of 6002
+  big day after a calm month          11.2% of 3877
+  other day after a busy month        13.7% of 35075
+  other day after a calm month         6.6% of 51239
+
+How long does it last? Days that are big too
+  1          after a big day  16.6%   after any day  10.2%
+  2 to 20    after a big day  15.4%   after any day  10.4%
+  21 to 60   after a big day  14.3%   after any day  10.7%
+  61 to 120  after a big day  13.7%   after any day  11.0%
+  121 to 250 after a big day  13.6%   after any day  11.5%
+
+Which average move places the 1-in-10 distance? Percent of next days that go past it
+  last 20 days / last 250           <0.75  0.75-1  1-1.25  1.25-1.5    1.5+    loss
+  days                              18369   36748   24193      9739    7144        
+  14 days                  x 2.19    13.7    10.2     8.4       7.9     7.7   0.946
+  20 days                  x 2.17    12.5    10.0     8.8       8.9     9.3   0.940
+  30 days                  x 2.15    10.9     9.6     9.4      10.2    11.6   0.941
+  100 days                 x 2.13     6.7     8.2    10.6      14.4    19.7   0.965
+  14 days, plain           x 2.26    15.6    10.3     7.7       6.9     6.1   0.981
+  250 days, plain          x 2.17     5.1     7.3    11.0      16.4    24.4   1.000
+  decay 0.94               x 1.68    12.7    10.2     8.8       8.5     8.1   0.942
+  GARCH(1,1)               x 1.60    10.9    10.1     9.5       9.6     9.6   0.940
+  loss: quantile loss, each multiple and model taken from the other half of the history; 250 days, plain = 1
+
+Autocorrelation, average of the currencies
+  days apart   with direction   size only
+           1           +0.007      +0.161
+           5           -0.020      +0.159
+          20           +0.006      +0.146
+          60           +0.001      +0.100
+         120           +0.009      +0.072
+         250           -0.010      +0.054
+
+GARCH(1,1) on EUR/USD: long-run average 0.3%, last forecast 96.5%, newest squared move 3.2%
+EUR/USD, 20-day average move since January 2025: lowest 19.7 pips on 2026-09-10, highest 61.6 on 2025-04-23
+EUR/USD, 209 weeks from January 2007 to December 2010, the 21 widest start on 2008-08-04, 2008-09-29, 2008-10-20, 2008-10-27, 2008-11-24, 2008-12-08, 2008-12-15, 2009-01-05, 2009-01-12, 2009-01-19, 2009-01-26, 2009-03-16, 2009-04-20, 2009-05-18, 2010-05-03, 2010-05-10, 2010-05-31, 2010-06-28, 2010-08-09, 2010-09-20, 2010-11-22
+171 seconds
+

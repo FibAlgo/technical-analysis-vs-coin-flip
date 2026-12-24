@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" font-family="Inter,Arial,Helvetica,sans-serif" font-size="10.5" viewBox='-9.53333 -9.53333 305.067 229.067' width='305.067' height='229.067'><rect x='-9.53333' y='-9.53333' width='305.067' height='229.067' rx='5.72' fill='#121316'/>
+<title>How often the indicator was right. Real market: 66.5% on days it had already seen and 50.3% on new ones. Coin-flip market: 66.5% and 50.0%.</title>
+<path fill="#121316" d="M0 0h286v210H0z"/>
+<text x="10" y="20" fill="#ededed" font-weight="700" font-size="12">Real market</text>
+<text x="10" y="39" fill="#bcbec5">Days it had already seen</text>
+<text x="276" y="39" fill="#ededed" font-weight="700" font-size="12" text-anchor="end">66.5%</text>
+<path fill="#2a2d34" d="M10 45h266v10h-266z"/><path fill="#8d919b" d="M10 45h176.9v10h-176.9z"/>
+<text x="10" y="74" fill="#bcbec5">New days</text>
+<text x="276" y="74" fill="#ededed" font-weight="700" font-size="12" text-anchor="end">50.3%</text>
+<path fill="#2a2d34" d="M10 80h266v10h-266z"/><path fill="#5fb7e6" d="M10 80h133.8v10h-133.8z"/>
+<text x="10" y="114" fill="#ededed" font-weight="700" font-size="12">Coin-flip market</text>
+<text x="10" y="133" fill="#bcbec5">Days it had already seen</text>
+<text x="276" y="133" fill="#ededed" font-weight="700" font-size="12" text-anchor="end">66.5%</text>
+<path fill="#2a2d34" d="M10 139h266v10h-266z"/><path fill="#8d919b" d="M10 139h176.9v10h-176.9z"/>
+<text x="10" y="168" fill="#bcbec5">New days</text>
+<text x="276" y="168" fill="#ededed" font-weight="700" font-size="12" text-anchor="end">50.0%</text>
+<path fill="#2a2d34" d="M10 174h266v10h-266z"/><path fill="#5fb7e6" d="M10 174h133.0v10h-133.0z"/>
+<path stroke="#ffb259" stroke-width="1.5" stroke-dasharray="4 2.5" d="M143 42V186"/>
+<text x="143" y="200" fill="#ffb259" text-anchor="middle">50%: a coin flip</text>
+</svg>

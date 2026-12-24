@@ -1,0 +1,33 @@
+$ python candle_count.py
+20,478 weekly candles of 9 currencies until 2026-12-18, 2,000 coin markets
+
+                            Cases  Right  Wrong    Share   A coin (95%)
+Bullish engulfing             404    197    206    48.9%   45.2% to 55.0%
+Bearish engulfing             473    216    256    45.8%   45.2% to 55.4%
+Bullish harami                309    141    167    45.8%   43.7% to 55.9%
+Bearish harami                304    152    152    50.0%   44.0% to 56.1%
+Piercing line                  87     47     40    54.0%   39.6% to 59.8%
+Dark cloud cover               87     47     40    54.0%   39.8% to 60.0%
+Morning star                  140     70     70    50.0%   40.8% to 59.8%
+Evening star                  121     60     61    49.6%   40.7% to 59.5%
+Three white soldiers           55     30     25    54.5%   36.8% to 63.0%
+Three black crows              88     55     33    62.5%   35.9% to 63.2%
+Three inside up                93     49     44    52.7%   39.2% to 61.0%
+Three inside down              79     33     46    41.8%   39.1% to 60.8%
+Three outside up              198     96    102    48.5%   42.8% to 57.3%
+Three outside down            229    115    113    50.4%   42.6% to 57.1%
+Doji after a fall             670    327    341    49.0%   45.8% to 54.3%
+Doji after a rise             711    336    373    47.4%   45.8% to 54.4%
+
+0 of 16 outside the range of the coin. Luck puts 0.8 there on average, and at least one in 55% of the coin markets.
+
+Engulfing                     877    413    462    47.2%   46.2% to 54.0%
+Harami                        613    293    319    47.9%   45.1% to 54.6%
+Piercing line, dark cloud     174     94     80    54.0%   42.2% to 57.5%
+Morning, evening star         261    130    131    49.8%   43.0% to 57.3%
+Soldiers, crows               143     85     58    59.4%   40.0% to 60.0%
+Three inside                  172     82     90    47.7%   41.9% to 58.2%
+Three outside                 427    211    215    49.5%   44.7% to 55.4%
+Doji                        1,381    663    714    48.1%   46.9% to 53.2%
+All together                4,048  1,971  2,069    48.8%   47.7% to 52.3%
+

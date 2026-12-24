@@ -1,0 +1,19 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.8', '3.13']
+    container: python:${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install numpy scipy
+      - run: bash tests/all.sh

@@ -1,0 +1,104 @@
+$ python chart_pattern_count.py k=all era=yes
+98,452 daily rates of 9 currencies until 2026-12-18, 2,000 coin markets
+
+=== K = 3 ===
+Pattern                    Cases     20d     Coin (95%)      T/S     Coin (95%)  h/stop
+Head & shoulders (both)      188   49.2%  42.6– 57.3%    39.0%  29.0– 42.9%    1.90x
+Double top & bottom          653   55.4%  46.0– 54.0%*   55.6%  48.4– 56.5%    0.92x
+Triple top & bottom           57   50.9%  38.6– 61.5%    50.9%  39.5– 62.7%    0.94x
+Ascending triangle           173   45.9%  43.0– 56.7%    40.7%  32.3– 46.6%    1.74x
+Descending triangle          209   49.8%  42.9– 57.1%    50.0%  32.3– 46.7%*   1.59x
+Symmetrical triangle         222   55.0%  43.1– 57.1%    33.9%  21.7– 34.0%    3.11x
+Rectangle                    298   54.0%  44.5– 55.4%    52.2%  44.0– 55.4%    1.06x
+Rising wedge                 242   50.8%  43.4– 56.8%    18.9%  14.5– 25.5%    4.52x
+Falling wedge                207   50.2%  43.0– 57.2%    18.4%  14.5– 26.1%    4.79x
+Rising channel               544   52.7%  45.5– 54.3%    33.8%  27.8– 35.8%    2.55x
+Falling channel              516   54.1%  45.7– 54.5%    37.2%  27.7– 36.2%*   2.36x
+Broadening                   103   59.0%  40.2– 59.8%    67.0%  46.1– 68.0%    0.80x
+Cup & handle (both)           57   57.9%  35.3– 63.6%    45.5%  18.6– 46.3%    2.24x
+Expected-direction only    2,306   52.5%  47.4– 52.5%    43.0%  37.6– 42.5%*
+All together               3,469   52.9%  47.8– 52.2%*   41.5%  36.2– 40.1%*
+Outside coin range: 20d 1/13 (coin avg 0.65), T/S 2/13 (coin avg 0.65)
+
+Two-line breakouts (K = 3):
+  Ascending triangle (up)        166/690    24.1%  Coin  23.5– 29.5%
+  Descending triangle (down)     197/717    27.5%  Coin  23.7– 29.7%
+  Symmetrical triangle (trend)   217/231    93.9%  Coin  87.8– 95.1%
+  Rectangle (trend)              263/399    65.9%  Coin  59.5– 68.6%
+  Rising wedge (down)            239/335    71.3%  Coin  66.3– 76.0%
+  Falling wedge (up)             205/322    63.7%  Coin  67.0– 76.2%*
+
+Era split (K = 3):
+  1974-1998 expected-dir   700  20d  54.6% (46.1–54.2%)  T/S  43.5% (36.3–44.4%)
+  1974-1998 all          1,090  20d  55.1% (46.7–53.4%)  T/S  42.4% (35.4–41.8%)
+  1999-2026 expected-dir 1,606  20d  51.6% (46.7–53.3%)  T/S  42.9% (36.9–43.1%)
+  1999-2026 all          2,379  20d  51.9% (47.2–52.7%)  T/S  41.0% (35.5–40.6%)
+
+=== K = 5 ===
+Pattern                    Cases     20d     Coin (95%)      T/S     Coin (95%)  h/stop
+Head & shoulders (both)       87   46.0%  38.9– 60.7%    37.3%  23.8– 45.1%    1.85x
+Double top & bottom          321   54.5%  44.5– 55.4%    54.4%  46.1– 56.7%    0.95x
+Triple top & bottom           31   73.3%  36.1– 65.3%*   66.7%  35.1– 66.7%    1.03x
+Ascending triangle           105   52.9%  40.4– 60.6%    39.6%  27.4– 48.8%    1.79x
+Descending triangle           99   51.5%  40.2– 60.2%    39.5%  27.4– 48.8%    1.63x
+Symmetrical triangle         112   54.5%  39.8– 60.4%    37.3%  16.3– 34.5%*   3.05x
+Rectangle                    156   57.7%  42.9– 57.2%*   56.0%  40.4– 56.0%*   1.11x
+Rising wedge                  94   56.4%  40.2– 59.6%    19.0%   9.4– 25.0%    4.47x
+Falling wedge                110   44.5%  39.8– 59.8%    12.1%   9.9– 25.8%    4.86x
+Rising channel               272   49.3%  43.8– 56.5%    32.6%  23.4– 35.6%    2.65x
+Falling channel              259   50.4%  43.8– 56.6%    32.9%  23.6– 35.3%    2.68x
+Broadening                    39   55.3%  34.8– 65.0%    78.6%  38.1– 76.7%*   0.84x
+Cup & handle (both)           46   58.7%  34.7– 65.3%    40.0%  16.7– 46.8%    2.16x
+Flag & pennant (both)        463   49.8%  44.3– 55.5%    33.1%  24.8– 35.7%    2.46x
+Expected-direction only    1,624   52.6%  46.7– 53.3%    39.9%  33.7– 40.1% 
+All together               2,194   52.0%  47.0– 52.8%    38.9%  32.7– 38.5%*
+Outside coin range: 20d 2/14 (coin avg 0.69), T/S 3/14 (coin avg 0.69)
+
+Two-line breakouts (K = 5):
+  Ascending triangle (up)        105/413    25.4%  Coin  22.1– 30.0%
+  Descending triangle (down)      97/367    26.4%  Coin  22.3– 30.2%
+  Symmetrical triangle (trend)   109/116    94.0%  Coin  85.9– 96.7%
+  Rectangle (trend)              140/210    66.7%  Coin  59.1– 70.9%
+  Rising wedge (down)             94/138    68.1%  Coin  63.8– 78.2%
+  Falling wedge (up)             109/165    66.1%  Coin  63.8– 78.4%
+
+Era split (K = 5):
+  1974-1998 expected-dir   567  20d  55.7% (45.1–55.1%)  T/S  40.6% (32.1–41.6%)
+  1974-1998 all            757  20d  53.8% (45.7–54.4%)  T/S  39.4% (31.4–39.8%)
+  1999-2026 expected-dir 1,057  20d  51.0% (45.9–54.2%)  T/S  39.5% (32.9–41.2%)
+  1999-2026 all          1,437  20d  51.1% (46.2–53.8%)  T/S  38.6% (32.1–39.3%)
+
+=== K = 8 ===
+Pattern                    Cases     20d     Coin (95%)      T/S     Coin (95%)  h/stop
+Head & shoulders (both)       38   63.2%  34.1– 65.9%    45.8%  14.8– 50.0%    2.17x
+Double top & bottom          170   54.2%  42.2– 58.1%    52.4%  43.6– 58.7%    0.98x
+Triple top & bottom           18   52.9%  30.0– 71.9%    54.5%  28.6– 73.3%    1.08x
+Ascending triangle            59   54.2%  36.0– 64.3%    42.6%  19.4– 51.5%    1.78x
+Descending triangle           36   66.7%  35.4– 64.7%*   50.0%  19.4– 51.6%    1.71x
+Symmetrical triangle          44   50.0%  35.6– 64.1%    22.6%   7.9– 34.1%    3.21x
+Rectangle                     91   58.2%  40.5– 60.5%    55.4%  36.2– 59.0%    1.16x
+Rising wedge                  39   53.8%  36.4– 64.3%    25.0%   2.8– 24.3%*   4.13x
+Falling wedge                 63   42.9%  34.5– 63.6%     4.5%   2.9– 25.0%    4.41x
+Rising channel               139   55.1%  41.4– 59.3%    25.5%  16.7– 34.5%    2.66x
+Falling channel              125   51.2%  41.2– 58.8%    31.4%  16.7– 35.6%    2.43x
+Broadening                    16   68.8%  27.8– 72.2%    87.5%  22.2–100.0%    0.85x
+Cup & handle (both)           23   65.2%  29.2– 70.0%    41.2%   6.2– 53.3%    2.26x
+Expected-direction only      581   55.0%  44.8– 55.2%    42.7%  33.0– 43.8% 
+All together                 861   54.7%  45.6– 54.3%*   39.2%  31.0– 39.9% 
+Outside coin range: 20d 1/13 (coin avg 0.64), T/S 1/13 (coin avg 0.60)
+
+Two-line breakouts (K = 8):
+  Ascending triangle (up)         59/196    30.1%  Coin  20.1– 31.0%
+  Descending triangle (down)      36/173    20.8%  Coin  20.2– 31.1%
+  Symmetrical triangle (trend)    43/44     97.7%  Coin  83.3– 98.2%
+  Rectangle (trend)               82/129    63.6%  Coin  57.1– 73.4%
+  Rising wedge (down)             39/63     61.9%  Coin  59.0– 80.6%
+  Falling wedge (up)              63/87     72.4%  Coin  59.6– 80.9%
+
+Era split (K = 8):
+  1974-1998 expected-dir   186  20d  56.8% (42.1–58.1%)  T/S  44.0% (29.8–47.7%)
+  1974-1998 all            298  20d  56.6% (43.3–57.0%)  T/S  40.8% (28.7–42.9%)
+  1999-2026 expected-dir   395  20d  54.2% (43.5–56.7%)  T/S  42.0% (31.1–45.0%)
+  1999-2026 all            563  20d  53.8% (44.4–55.6%)  T/S  38.3% (29.1–40.8%)
+
+

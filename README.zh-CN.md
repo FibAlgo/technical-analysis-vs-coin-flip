@@ -1,0 +1,125 @@
+# 技术分析 vs 抛硬币
+
+[English](README.md) · **简体中文**
+
+[![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
+
+RSI 判断方向，真的比抛硬币准吗？K线形态、图表形态、小型机器学习模型呢？
+
+每个 Python 脚本都检验一个常见说法。数据是美联储公布的每日汇率：九种货币兑美元（研究 5 用了 17 种），最早从 1974 年开始，到 2026 年 12 月 18 日为止。脚本先统计这个说法对了多少次，再生成 200 到 2,000 个只由运气决定的市场，然后重新统计一遍：研究 1 到 4 由抛硬币决定每天的涨跌，研究 5 和 6 打乱顺序。如果真实结果落在运气能达到的范围之内，就无法排除只是运气。
+
+<img src="charts/overview.zh.svg" width="720" alt="九种方向判断的准确率，以及硬币市场的范围。九种全部落在范围之内。">
+
+蓝点：真实市场。灰条：95% 的硬币市场落在这个范围里。判断对错的时间点：技术指标和图表形态是信号出现后第 20 个交易日，K线形态是四周后，AI 模型是四天后。
+
+**这九种判断，没有一种能排除只是运气。** 超出运气范围最明显的有两个结果：大波动会扎堆出现（波动率聚集）；四条趋势规则在 1975–1998 年的收益超出了运气能解释的范围，其中大部分来自 1990 年以前，1999 年以来则没有。
+
+## 检验你自己的规则
+
+```
+git clone https://github.com/FibAlgo/technical-analysis-vs-coin-flip
+cd technical-analysis-vs-coin-flip
+python your_rule.py
+```
+
+需要 Python 3.8 或更高版本，不用安装其他库。文件自带的规则就是研究 2 的 RSI 规则，不改动直接运行，几分钟后应该看到：
+
+```
+Fed H.10, 9 currencies, 98,452 daily rates up to 2026-12-18
+2,937 signals. 20 trading days later 48.6% of them were right.
+In 95% of 1,000 coin-flip markets the same rule was right 47.0% to 53.2% of the time.
+Inside that range: this cannot be told apart from luck.
+```
+
+然后把 [`your_rule.py`](your_rule.py) 里的 `rule()` 换成你自己的规则。比如，每次创 20 日新高就看跌：
+
+```python
+def rule(price):
+    # price：一种货币的每日汇率，从旧到新。-1 看跌，1 看涨
+    return [(day, -1) for day in range(20, len(price))
+            if price[day] > max(price[day - 20:day])]
+```
+
+如果你的规则用到了信号之后的数据（未来函数），它会提醒你。
+
+## 六项研究
+
+### 1. 小型 AI 模型在没见过的数据上，准确率有多少？
+
+**50.3%。在见过的数据（样本内）上是 66.5%。** 在没见过的数据（样本外）上，硬币市场的范围是 49.7% 到 50.4%。而在完全由抛硬币生成、没有任何规律可学的市场里，模型的样本内准确率照样是 66.5%。
+
+<img src="charts/ai-seen-vs-new.svg" width="480" alt="真实市场：样本内 66.5%，样本外 50.3%。硬币市场：66.5% 和 50.0%。">
+
+图中 seen 指样本内，new 指样本外。模型会找出历史上和今天最像的 8 天，按其中多数的走势来判断（K 近邻算法，KNN）。[`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [完整文章（英文）](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+### 2. RSI、MACD、布林带和均线能判断方向吗？
+
+**从这次统计看，不能。信号出现一个月后，六条教科书经典规则在全部年份里的准确率在 48.6% 到 52.0% 之间，全部落在硬币市场的范围内。** 截至 1998 年，有两条在范围之外：20 日突破的准确率是 55.6%（硬币 46.8% 到 53.1%），布林带规则只有 46.1%（硬币 47.1% 到 53.0%）。
+
+如果每天都按其中四条趋势规则持仓，截至 1998 年，每年收益为 2.5% 到 4.2%（未计成本和利息），而纯靠运气大约在 ±2% 以内；1999 年以来是 −0.3% 到 1.0%。
+
+<img src="charts/trend-rules.svg" width="720" alt="四条趋势规则的年收益从 1975 年起累加：到 1989 年 89%，到 1998 年 100%，到 2026 年 110%。">
+
+四条趋势规则的平均年收益，逐年累加（单利），未扣成本。灰色：1,000 个硬币市场中 95% 所在的范围。大部分收益来自 1990 年以前，这个分界是看过图之后才选的。图中每一年的权重相同，而上面的年收益按每种货币的每一天计算，所以两者不能精确对上。[`indicator_count.py`](indicator_count.py) · [完整文章（英文）](https://fibalgo.com/education/does-technical-analysis-work?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+### 3. K线形态有用吗？
+
+**在周线上，15 种形态共出现 4,040 次，四周后有 48.8% 判断正确。抛硬币是 47.7% 到 52.3%。** 单独看每一种形态，也没有一种超出对应的硬币范围。
+
+<img src="charts/candlestick-patterns.svg" width="720" alt="八组K线形态，每一组都落在抛硬币的范围内。">
+
+每根周K线以当周第一个汇率开盘，以最后一个汇率收盘。每天只有一个汇率，没有真实的最高价和最低价，所以需要影线的形态没有统计。[`candle_count.py`](candle_count.py) · [完整文章（英文）](https://fibalgo.com/education/candlestick-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+### 4. 图表形态有用吗？
+
+**同一项检验里，每种形态最多只在一个波段级别上胜过抛硬币。所有形态合在一起，在部分级别上略高于硬币的范围，原因我们说不清。**
+
+<img src="charts/chart-patterns.svg" width="720" alt="14 类图表形态和抛硬币的范围。三重顶/三重底和矩形高于范围，其余 12 类在范围之内。">
+
+- **突破后第 20 个交易日，汇率是否朝突破方向移动？** 在主要波段级别上，14 类中有 12 类落在范围内。三重顶/三重底（30 次中对了 22 次）和矩形高于范围，但在更小和更大的级别上都没有。单凭运气，也有 16% 的硬币市场会出现两类或更多落在范围外。全部合计：主要级别 52.0%，在范围内。旗形只有一个级别，不计旗形时，较小级别是 52.9%（硬币 47.8% 到 52.2%），较大级别是 54.7%（硬币 45.6% 到 54.3%），都略高于范围。
+- **是否先到目标价，后到止损价？** 在主要级别上有三类高于范围，换一个级别就都没有了。单凭运气，只有 4% 的硬币市场会出现三类或更多落在范围外。
+
+[`chart_pattern_count.py`](chart_pattern_count.py) · [完整文章（英文）](https://fibalgo.com/education/chart-patterns-cheat-sheet?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+### 5. 亏损会扎堆出现吗？
+
+**不会，甚至比随机情况略少。** 六条经典规则在 17 种货币上产生了 20,326 笔模拟交易，连续亏损三笔及以上出现了 1,537 次；同样的交易打乱顺序后，平均是 1,555 次。更长的连亏差得更多：七笔及以上 179 次，打乱后平均 208 次。
+
+<img src="charts/losing-streaks.zh.svg" width="720" alt="连续亏损的实际次数和打乱顺序后的平均次数。3 笔及以上：1,537 和 1,555。5 笔及以上：518 和 555。7 笔及以上：179 和 208。10 笔及以上：38 和 49。">
+
+[`streak_study.py`](streak_study.py) · [完整文章（英文）](https://fibalgo.com/education/losing-streaks-in-trading?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+### 6. 大波动之后还会有大波动吗？
+
+**会。如果某天是最近 250 个交易日里波动最大的 25 天之一，第二天仍是这种大波动的比例是 16.6%；打乱顺序后只有 10.0%。** 但这不能用来判断涨跌方向：第二天与当天同向的比例是 49.9%。
+
+<img src="charts/volatility.svg" width="480" alt="EUR/USD 的 209 周，真实顺序和打乱后的顺序。真实顺序中，波动最大的那些周集中在两段时间里。">
+
+EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图是打乱后的顺序。金色是波动最大的 21 周。[`volatility_clusters.py`](volatility_clusters.py) · [完整文章（英文）](https://fibalgo.com/education/volatility-clustering?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh)
+
+## 运行这些研究
+
+`python indicator_count.py` 会输出研究 2 的表格，其他脚本用法相同。只有 `ai_seen_vs_new.py` 需要 `pip install numpy scipy`。脚本会自动下载汇率数据，通常几分钟跑完，有几个更久。参数和完整规则写在每个文件的开头（英文）。我们运行得到的输出已经放在 [`results/`](results) 里，可以直接对照。`bash tests/all.sh` 运行全部测试。
+
+## 硬币市场是怎么生成的
+
+- 每天的涨跌幅度都保留真实值，只有方向是随机的：每天抛一次硬币，决定九种货币是全部保持当天的方向，还是全部反转。这样，低波动期和高波动期仍在原来的位置，货币之间的联动也保留了下来。
+- 然后用同样的规则重新统计：技术指标 1,000 个市场，形态 2,000 个，AI 模型 200 个。中间的 95% 就是灰条。
+- 研究 5 和 6 不翻转方向，而是打乱交易或日期的顺序。
+- 研究 2、3、4 的规则在第一次统计之前就已经写定。
+
+## 这些结果不能说明什么
+
+- **可能漏掉微弱的优势。** “无法排除运气”不等于“证明无效”。大多数范围都比较宽，一两个百分点的优势会被淹没在里面。对单个图表形态来说，五个百分点甚至更大的优势也可能看不出来。
+- **只有外汇，每天只有一个汇率。** 没有股票、加密货币和日内数据，也没有最高价、最低价和成交量。
+- **判断正确不等于赚钱。** 除了研究 2 的趋势规则，上面的数字只说明对了多少次，不说明赚了多少。
+
+## 数据与许可证
+
+汇率来自美国联邦储备委员会（Board of Governors of the Federal Reserve System, Foreign Exchange Rates, H.10）。部分脚本也可以改用欧洲央行的欧元参考汇率。脚本运行时会自动下载，本仓库不保存汇率数据。所有次数和百分比都是我们自己计算的。代码采用 [MIT 许可证](LICENSE)。内容不构成投资建议。
+
+发现错误？欢迎提 Issue，中文、英文都可以。
+
+---
+
+由 [FibAlgo](https://fibalgo.com/zh?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip-zh) 开发。我们还发布了[开源 TradingView 指标](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md)。

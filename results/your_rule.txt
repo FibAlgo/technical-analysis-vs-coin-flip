@@ -1,0 +1,6 @@
+$ python your_rule.py
+Fed H.10, 9 currencies, 98,452 daily rates up to 2026-12-18
+2,937 signals. 20 trading days later 48.6% of them were right.
+In 95% of 1,000 coin-flip markets the same rule was right 47.0% to 53.2% of the time.
+Inside that range: this cannot be told apart from luck.
+

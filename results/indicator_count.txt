@@ -1,0 +1,114 @@
+$ python indicator_count.py years=yes
+Fed H.10, 9 currencies, 98,452 days from 1974-01-02 to 2026-12-18, 1,000 coin-flip markets. + or - marks a result outside the coin-flip range.
+
+20 trading days after the signal, all years
+  Golden cross    both     554 signals  right    49.3   coin   50.0 (45.9 to 54.4)   average move    0.13   coin  -0.00 (-0.28 to 0.30)
+  200-day average both   3,166 signals  right    50.3   coin   50.0 (48.8 to 51.3)   average move    0.01   coin   0.00 (-0.06 to 0.07)
+  MACD            both   7,446 signals  right    49.8   coin   50.0 (48.9 to 51.1)   average move    0.04   coin  -0.00 (-0.06 to 0.06)
+  RSI             both   2,937 signals  right    48.6   coin   50.1 (47.0 to 53.2)   average move   -0.23-  coin   0.00 (-0.21 to 0.22)
+  Bollinger bands both   5,754 signals  right    49.1   coin   50.0 (47.8 to 52.0)   average move   -0.13   coin  -0.00 (-0.16 to 0.14)
+  20-day breakout both   2,951 signals  right    52.0   coin   50.0 (47.8 to 52.2)   average move    0.10   coin   0.00 (-0.13 to 0.14)
+
+20 trading days after the signal, until 1998
+  Golden cross    both     168 signals  right    50.3   coin   49.9 (43.3 to 56.9)   average move    0.19   coin  -0.00 (-0.38 to 0.38)
+  200-day average both     896 signals  right    51.3   coin   50.0 (48.1 to 51.9)   average move    0.10   coin   0.00 (-0.08 to 0.10)
+  MACD            both   2,460 signals  right    50.8   coin   50.0 (48.3 to 51.6)   average move    0.11+  coin  -0.00 (-0.08 to 0.08)
+  RSI             both   1,191 signals  right    47.3   coin   50.1 (46.1 to 54.7)   average move   -0.35-  coin   0.00 (-0.26 to 0.28)
+  Bollinger bands both   2,004 signals  right    46.1-  coin   50.0 (47.1 to 53.0)   average move   -0.32-  coin  -0.00 (-0.20 to 0.17)
+  20-day breakout both     967 signals  right    55.6+  coin   50.0 (46.8 to 53.1)   average move    0.32+  coin   0.00 (-0.17 to 0.18)
+
+20 trading days after the signal, since 1999
+  Golden cross    both     386 signals  right    48.8   coin   50.0 (44.6 to 55.7)   average move    0.10   coin  -0.00 (-0.35 to 0.39)
+  200-day average both   2,270 signals  right    49.9   coin   50.0 (48.5 to 51.8)   average move   -0.03   coin   0.00 (-0.08 to 0.09)
+  MACD            both   4,986 signals  right    49.3   coin   50.0 (48.6 to 51.5)   average move    0.00   coin   0.00 (-0.08 to 0.09)
+  RSI             both   1,746 signals  right    49.4   coin   50.1 (46.2 to 54.5)   average move   -0.14   coin   0.01 (-0.28 to 0.31)
+  Bollinger bands both   3,750 signals  right    50.6   coin   50.0 (47.0 to 52.8)   average move   -0.02   coin  -0.00 (-0.21 to 0.19)
+  20-day breakout both   1,984 signals  right    50.2   coin   50.1 (47.2 to 53.0)   average move   -0.01   coin   0.00 (-0.18 to 0.18)
+
+Always in the market, % a year before costs, all years
+  Golden cross            1.49   coin  -0.01 (-1.53 to 1.64)     1.4 switches a year
+  200-day average         1.50   coin  -0.01 (-1.72 to 1.60)     8.3 switches a year
+  MACD                    1.70+  coin   0.01 (-1.48 to 1.64)    19.5 switches a year
+  20-day breakout         1.28   coin  -0.00 (-1.40 to 1.63)     7.6 switches a year
+
+Always in the market, % a year before costs, until 1998
+  Golden cross            2.49+  coin  -0.02 (-2.04 to 2.01)     1.3 switches a year
+  200-day average         3.68+  coin  -0.03 (-2.14 to 1.99)     6.8 switches a year
+  MACD                    4.16+  coin  -0.04 (-2.23 to 2.08)    18.6 switches a year
+  20-day breakout         4.22+  coin  -0.00 (-1.93 to 1.99)     6.8 switches a year
+
+Always in the market, % a year before costs, since 1999
+  Golden cross            0.97   coin   0.00 (-2.08 to 2.29)     1.5 switches a year
+  200-day average         0.35   coin  -0.00 (-2.17 to 2.20)     9.1 switches a year
+  MACD                    0.39   coin   0.03 (-2.02 to 2.20)    20.0 switches a year
+  20-day breakout        -0.28   coin  -0.00 (-1.98 to 2.29)     8.0 switches a year
+
+The average of the four trend rules, % a year before costs, by period (chosen after the first count)
+  1975 to 1979    7.66+  coin  -0.04 (-2.62 to 2.75)   Golden cross 6.01  200-day average 7.95  MACD 7.27  20-day breakout 9.41
+  1980 to 1989    5.14+  coin  -0.01 (-2.54 to 2.58)   Golden cross 3.86  200-day average 5.69  MACD 5.59  20-day breakout 5.41
+  1990 to 1998    1.24   coin  -0.03 (-1.95 to 1.96)   Golden cross 0.35  200-day average 0.82  MACD 2.10  20-day breakout 1.69
+  1999 to 2009    2.38   coin   0.02 (-2.44 to 3.06)   Golden cross 3.65  200-day average 2.66  MACD 1.42  20-day breakout 1.78
+  2010 to 2019   -1.51   coin  -0.02 (-2.15 to 2.36)   Golden cross -0.72  200-day average -1.14  MACD -1.66  20-day breakout -2.50
+  2020 to 2026   -0.14   coin   0.03 (-2.76 to 3.05)   Golden cross -0.83  200-day average -1.15  MACD 1.73  20-day breakout -0.31
+  1975 to 1989    5.87+  coin  -0.02 (-1.99 to 1.97)   Golden cross 4.48  200-day average 6.35  MACD 6.08  20-day breakout 6.57
+  1990 to 2026    0.54   coin   0.00 (-1.19 to 1.27)   Golden cross 0.84  200-day average 0.45  MACD 0.74  20-day breakout 0.13
+  1975 to 1998    3.64+  coin  -0.02 (-1.36 to 1.33)   Golden cross 2.49  200-day average 3.68  MACD 4.16  20-day breakout 4.22
+  1999 to 2026    0.36   coin   0.01 (-1.42 to 1.51)   Golden cross 0.97  200-day average 0.35  MACD 0.39  20-day breakout -0.28
+
+The same year by year, and added up since the start
+  1975   4.84   added up     4.8+  coin   -0.0 (-3.5 to 4.2)
+  1976   5.24   added up    10.1+  coin    0.1 (-5.2 to 6.2)
+  1977  13.81   added up    23.9+  coin   -0.1 (-6.6 to 7.5)
+  1978  10.48   added up    34.4+  coin   -0.4 (-12.4 to 11.9)
+  1979   3.95   added up    38.3+  coin   -0.2 (-13.1 to 13.7)
+  1980   2.22   added up    40.5+  coin   -0.2 (-15.1 to 15.6)
+  1981   4.87   added up    45.4+  coin   -0.3 (-17.4 to 19.0)
+  1982   4.99   added up    50.4+  coin   -0.3 (-19.1 to 20.7)
+  1983  -0.45   added up    49.9+  coin   -0.2 (-20.5 to 22.4)
+  1984   9.93   added up    59.9+  coin   -0.2 (-21.4 to 23.1)
+  1985  10.04   added up    69.9+  coin   -0.2 (-24.0 to 27.1)
+  1986   4.22   added up    74.1+  coin   -0.1 (-26.4 to 27.2)
+  1987  12.66   added up    86.8+  coin    0.0 (-26.7 to 27.4)
+  1988   1.41   added up    88.2+  coin   -0.1 (-28.7 to 28.8)
+  1989   0.91   added up    89.1+  coin   -0.3 (-28.6 to 29.0)
+  1990   4.34   added up    93.5+  coin   -0.3 (-29.3 to 29.2)
+  1991   1.99   added up    95.4+  coin   -0.3 (-30.6 to 30.2)
+  1992   1.37   added up    96.8+  coin   -0.3 (-31.7 to 30.6)
+  1993  -2.25   added up    94.6+  coin   -0.2 (-31.7 to 30.1)
+  1994   1.31   added up    95.9+  coin   -0.2 (-31.7 to 31.0)
+  1995   1.28   added up    97.2+  coin   -0.2 (-30.8 to 31.8)
+  1996   1.58   added up    98.7+  coin   -0.2 (-32.0 to 31.7)
+  1997   3.60   added up   102.3+  coin   -0.2 (-32.1 to 32.4)
+  1998  -1.91   added up   100.4+  coin   -0.5 (-33.5 to 32.3)
+  1999  -2.38   added up    98.0+  coin   -0.4 (-33.7 to 33.3)
+  2000   7.69   added up   105.7+  coin   -0.4 (-35.2 to 34.1)
+  2001  -2.40   added up   103.3+  coin   -0.2 (-36.1 to 35.2)
+  2002   5.84   added up   109.2+  coin   -0.2 (-36.2 to 34.2)
+  2003  10.80   added up   120.0+  coin    0.1 (-35.3 to 36.1)
+  2004  -4.57   added up   115.4+  coin   -0.1 (-36.1 to 38.7)
+  2005  -3.20   added up   112.2+  coin    0.1 (-37.7 to 37.5)
+  2006   1.21   added up   113.4+  coin   -0.0 (-38.4 to 37.8)
+  2007   5.56   added up   119.0+  coin    0.0 (-39.4 to 39.2)
+  2008   9.80   added up   128.8+  coin   -0.1 (-43.2 to 41.9)
+  2009  -2.76   added up   126.0+  coin   -0.3 (-45.0 to 44.8)
+  2010  -0.55   added up   125.5+  coin   -0.2 (-45.7 to 48.1)
+  2011  -4.98   added up   120.5+  coin   -0.3 (-45.7 to 47.2)
+  2012  -3.01   added up   117.5+  coin   -0.4 (-46.6 to 45.8)
+  2013  -3.66   added up   113.8+  coin   -0.4 (-48.3 to 43.8)
+  2014   4.75   added up   118.6+  coin   -0.5 (-47.8 to 45.7)
+  2015   1.32   added up   119.9+  coin   -0.5 (-47.3 to 45.4)
+  2016  -5.67   added up   114.2+  coin   -0.7 (-48.0 to 49.1)
+  2017  -2.10   added up   112.1+  coin   -0.7 (-49.8 to 48.5)
+  2018   1.75   added up   113.9+  coin   -0.5 (-50.5 to 50.9)
+  2019  -2.87   added up   111.0+  coin   -0.5 (-50.5 to 49.3)
+  2020   2.77   added up   113.8+  coin   -0.5 (-50.9 to 50.5)
+  2021  -1.29   added up   112.5+  coin   -0.2 (-50.6 to 51.2)
+  2022   6.20   added up   118.7+  coin   -0.1 (-51.5 to 51.3)
+  2023  -4.47   added up   114.2+  coin   -0.3 (-51.0 to 51.3)
+  2024  -1.57   added up   112.6+  coin   -0.3 (-51.8 to 52.9)
+  2025  -5.87   added up   106.8+  coin   -0.2 (-52.9 to 51.7)
+  2026   3.35   added up   110.1+  coin   -0.3 (-53.3 to 51.6)
+  Best coin-flip market by 1989: 47.7%. From 1990 to 2026: real 21.0%, matched or beaten by 176 of 1000 coin-flip markets.
+
+0 of 6 signals outside the coin-flip range after 20 days. Luck puts at least one there in 24% of the coin-flip markets.
+

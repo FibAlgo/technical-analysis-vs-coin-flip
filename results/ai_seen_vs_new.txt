@@ -1,0 +1,16 @@
+$ python ai_seen_vs_new.py
+98,452 daily rates, 1974-01-02 to 2026-12-18
+
+                                                days     real     coin   95% of 200 coin-flip markets
+8 neighbours, 4 days later, seen              88,876   66.51%   66.48%   66.12% to 66.79%
+8 neighbours, 4 days later, new               88,876   50.27%   50.02%   49.72% to 50.35%
+1 neighbour, 4 days later, seen               88,876   99.78%   99.97%   99.96% to 99.97%
+25 neighbours, 4 days later, seen             88,876   59.10%   59.05%   58.66% to 59.38%
+25 neighbours, 4 days later, new              88,876   50.23%   50.01%   49.63% to 50.42%
+8 neighbours, 1 days later, seen              88,903   65.61%   65.47%   65.12% to 65.79%
+8 neighbours, 1 days later, new               88,903   50.20%   49.99%   49.68% to 50.32%
+8 neighbours, 10 days later, seen             88,822   66.65%   66.75%   66.41% to 67.10%
+8 neighbours, 10 days later, new              88,822   50.05%   50.00%   49.64% to 50.39%
+best of 1,000 rules, first half               48,898   53.52%   52.27%   51.93% to 52.76%
+best of 1,000 rules, second half              48,942   49.87%   50.05%   49.32% to 50.77%
+
