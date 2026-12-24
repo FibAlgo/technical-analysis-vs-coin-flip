@@ -26,7 +26,7 @@ Indicators and chart patterns are judged 20 trading days after the signal, candl
 
 **All nine results in the chart fall within the range of luck.** The chart counts how often the direction was right, not how much a trade earned.
 
-**On TradingView?** Our open-source [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators#event-stats-up-rate-after-events-vs-base-rate) counts what the price did on your own chart after RSI crossed back above 30, next to the average candle. [29 more free indicators](https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top) open with a free account: an email address and a 6-digit code.
+**On TradingView?** Our open-source [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators#event-stats-up-rate-after-events-vs-base-rate) counts what the price did on your own chart after RSI crossed back above 30, next to the average candle. [More free indicators](https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top) open with a free account: an email address and a 6-digit code.
 
 Four of the nine are trend rules: the golden and death cross, the 200-day moving average, MACD and the 20-day breakout. We also tested each rule by holding a position every day: long while it says up, short while it says down. A rule can be right about half the time and still earn, if its wins are bigger than its losses. In 1975–1998, all four earned more than the coin-flip range, before costs and interest. Most of the gain came before 1990. Since 1999, all four have been inside the range.
 
@@ -208,4 +208,4 @@ Found a mistake? Please open an issue.
 
 ---
 
-Made by [FibAlgo](https://fibalgo.com/?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme). Our [open-source TradingView indicators](https://github.com/FibAlgo/free-tradingview-indicators) are on GitHub too, and 29 more free ones (order blocks, fair value gaps, liquidity, Wyckoff) open with a [free FibAlgo account](https://fibalgo.com/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme).
+Made by [FibAlgo](https://fibalgo.com/?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme). Our [open-source TradingView indicators](https://github.com/FibAlgo/free-tradingview-indicators) are on GitHub too. More free ones (killzones, Silver Bullet, Wyckoff accumulation) open with a [free FibAlgo account](https://fibalgo.com/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme).

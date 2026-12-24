@@ -26,7 +26,7 @@
 
 **图中这九种方法，准确率都没超出纯靠运气的范围。** 这里看的是方向猜对了多少次，不是赚了多少钱。
 
-**在用 TradingView？** 我们的开源指标 [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md#event-stats-up-rate-after-events-vs-base-rate事件统计) 会在你自己的图表上统计：RSI 重新回到 30 以上之后，价格怎么走，再和全部 K 线的平均值比。另外还有 [29 个免费指标](https://fibalgo.com/zh/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top-zh)，注册免费账号就能用：填邮箱、收 6 位验证码。
+**在用 TradingView？** 我们的开源指标 [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md#event-stats-up-rate-after-events-vs-base-rate事件统计) 会在你自己的图表上统计：RSI 重新回到 30 以上之后，价格怎么走，再和全部 K 线的平均值比。另外还有[更多免费指标](https://fibalgo.com/zh/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top-zh)，注册免费账号就能用：填邮箱、收 6 位验证码。
 
 其中四种是趋势规则：金叉和死叉、200 日均线、MACD、突破 20 日高低点。我们还按每种规则每天持仓：看涨时做多，看跌时做空。即使只猜对一半左右，只要对的时候赚得比错的时候亏得多，也能赚钱。1975 至 1998 年，这四种规则各自的收益都高于纯靠运气的范围（未计成本和利息），大部分收益来自 1990 年以前。1999 年以来，收益就没超出这个范围了。
 
@@ -208,4 +208,4 @@ EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图�
 
 ---
 
-由 [FibAlgo](https://fibalgo.com/zh?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh) 开发。我们的[开源 TradingView 指标](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md)也在 GitHub 上，另有 29 个免费指标（订单块、公允价值缺口、流动性、威科夫等），[注册免费账号](https://fibalgo.com/zh/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)后即可使用。
+由 [FibAlgo](https://fibalgo.com/zh?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh) 开发。我们的[开源 TradingView 指标](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md)也在 GitHub 上。另外还有更多免费指标（Killzone、银弹、威科夫吸筹等），[注册免费账号](https://fibalgo.com/zh/signup?plan=basic&utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)后即可使用。
