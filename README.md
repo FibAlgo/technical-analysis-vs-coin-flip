@@ -8,6 +8,8 @@ Popular trading ideas, each next to a control group: made-up markets where only 
 
 **Try it on your own chart: [drop your file on this page](https://fibalgo.github.io/technical-analysis-vs-coin-flip/).** It counts how often RSI, MACD, moving averages, Bollinger Bands and candlestick patterns got the direction right on your candles, next to pure luck. You can also write your own rule there. No Python needed, and the file stays on your computer.
 
+**What did others find?** More than 20 authors have tested RSI, MACD, Bollinger Bands, moving averages, breakouts, candlesticks, chart patterns, and support and resistance. [All their numbers in one table](WHO-TESTED-INDICATORS.md), each next to its control group. The few that beat luck are in it, too.
+
 Three results from the Federal Reserve’s daily exchange rates:
 
 - **A small AI model (KNN) predicted whether an exchange rate would be higher or lower four trading days later.** It got 66.5% right on days it had seen, but only 50.3% on new days. On new days, luck alone gives 49.7% to 50.4%.
@@ -23,6 +25,8 @@ Each Python script here takes one popular idea and counts how often it was right
 Indicators and chart patterns are judged 20 trading days after the signal, candlesticks after four weeks, the AI model after four days. The candles are weekly and built from one rate a day. The real highs and lows are missing, so patterns that need a wick aren’t counted.
 
 **All nine results in the chart fall within the range of luck.** The chart counts how often the direction was right, not how much a trade earned.
+
+**On TradingView?** Our open-source [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators#event-stats-up-rate-after-events-vs-base-rate) counts what the price did on your own chart after RSI crossed back above 30, next to the average candle. [29 more free indicators](https://fibalgo.com/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top) open with a free account: an email address and a 6-digit code.
 
 Four of the nine are trend rules: the golden and death cross, the 200-day moving average, MACD and the 20-day breakout. We also tested each rule by holding a position every day: long while it says up, short while it says down. A rule can be right about half the time and still earn, if its wins are bigger than its losses. In 1975–1998, all four earned more than the coin-flip range, before costs and interest. Most of the gain came before 1990. Since 1999, all four have been inside the range.
 

@@ -8,6 +8,8 @@
 
 **用你自己的图表试试：[打开网页，选择 K 线文件](https://fibalgo.github.io/technical-analysis-vs-coin-flip/?lang=zh)。** 网页会统计 RSI、MACD、均线、布林带和 K 线形态在你的图表上有多少次猜对了方向，和纯靠运气的结果放在一起比。也可以写自己的规则来测。不用装 Python，文件只在你的设备上读取，不会上传。
 
+**别人测出了什么？** 有 20 多位作者和团队测过 RSI、MACD、布林带、均线、突破、K 线形态、图表形态、支撑和阻力。[他们的数字都在这一张表里](WHO-TESTED-INDICATORS.zh-CN.md)，每一项旁边都有对照组，少数胜过运气的也收在里面。
+
 用美联储公布的每日汇率回测，先看三个结果：
 
 - **小型 AI 模型（KNN）预测四个交易日后的涨跌。** 在见过的数据上，方向猜对了 66.5%；换成没见过的数据，只有 50.3%。在新数据上，纯靠运气也能猜对 49.7% 到 50.4%。
@@ -23,6 +25,8 @@
 判断对错的时间点：技术指标和图表形态是信号出现后第 20 个交易日，K 线形态是四周后，AI 模型是四天后。周 K 线由每天一个汇率拼成，没有真正的最高价和最低价，所以需要影线的形态没有统计。
 
 **图中这九种方法，准确率都没超出纯靠运气的范围。** 这里看的是方向猜对了多少次，不是赚了多少钱。
+
+**在用 TradingView？** 我们的开源指标 [Event Stats](https://github.com/FibAlgo/free-tradingview-indicators/blob/main/README.zh-CN.md#event-stats-up-rate-after-events-vs-base-rate事件统计) 会在你自己的图表上统计：RSI 重新回到 30 以上之后，价格怎么走，再和全部 K 线的平均值比。另外还有 [29 个免费指标](https://fibalgo.com/zh/library?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-top-zh)，注册免费账号就能用：填邮箱、收 6 位验证码。
 
 其中四种是趋势规则：金叉和死叉、200 日均线、MACD、突破 20 日高低点。我们还按每种规则每天持仓：看涨时做多，看跌时做空。即使只猜对一半左右，只要对的时候赚得比错的时候亏得多，也能赚钱。1975 至 1998 年，这四种规则各自的收益都高于纯靠运气的范围（未计成本和利息），大部分收益来自 1990 年以前。1999 年以来，收益就没超出这个范围了。
 
