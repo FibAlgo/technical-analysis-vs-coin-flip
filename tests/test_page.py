@@ -105,6 +105,7 @@ with sync_playwright() as p:
         assert size[0] == 1600 and size[1] > 1000, 'the picture is %d x %d' % size
         if SHOTS:
             picture.value.save_as(os.path.join(SHOTS, 'picture-%s-%d.png' % (language, len(names))))
+        assert page.evaluate('T.enough') in page.text_content('#result') or 'above luck' in page.text_content('#headline'), 'how many candles are enough?'
         said = count_rule(page, choose='rsi')
         assert said == '\n'.join(command_line('your_rule.py', *names).splitlines()[len(names):]), 'the box and your_rule.py differ: ' + said
         print('The RSI rule in the box is the one of your_rule.py:', said.splitlines()[0])

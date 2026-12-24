@@ -19,6 +19,7 @@ const TEXT = {
     none: 'Nothing on this chart stands out from luck.',
     outside: (p, n, k, less, rare) => (rare ? 'In only ' : k + ' of ' + n + (k === 1 ? ' rules lies outside its bar, but in ' : ' rules lie outside their bars, but in ')) + (p || 'less than 1') + '% of the made-up markets, '
       + (k === 1 ? 'at least one does too.' : 'at least ' + k + ' do too.') + (rare ? ' Test another period or another market before you believe it.' : '') + (less ? ' A low number doesn\'t mean that the opposite trade pays.' : ''),
+    enough: 'How many candles are enough? If a rule really is right 55% of the time, MACD needs about 6,000 candles to show it in four of five charts, and RSI, which signals less often, about 45,000.',
     insideNote: '“Like luck” means that this chart shows no edge for the rule. It doesn\'t prove the rule useless: a small edge can hide inside the grey bar. A longer file makes the bars narrower.',
     few: 'Rules with fewer than 30 cases can\'t say anything yet. A longer file helps.',
     made: 'This example comes from a random number generator, so there is nothing to find in it. If a dot lies outside its bar here, that is luck too.',
@@ -144,6 +145,7 @@ const TEXT = {
     none: '这张图表上，没有哪条规则明显超出运气。',
     outside: (p, n, k, less, rare) => (rare ? '只有 ' + (p || '不到 1') + '% 的随机行情会出现至少 ' + k + ' 条规则超出范围。先别急着相信，换一段时间或换个品种再测一次。'
       : n + ' 条规则里有 ' + k + ' 条超出范围，但在纯靠运气的随机行情里，也有 ' + p + '% 会出现至少 ' + k + ' 条。') + (less ? '数字偏低，也不代表反着做能赚钱。' : ''),
+    enough: '多少根 K 线才够？如果一条规则真的有 55% 猜对方向，MACD 大约要 6,000 根，才能在五张图表里的四张上看出来；RSI 信号少，大约要 45,000 根。',
     insideNote: '“在范围内”的意思是：这张图表上看不出这条规则有优势。这不等于证明规则没用：微弱的优势可能藏在灰条里。K 线越多，灰条越窄。',
     few: '不到 30 次的规则还看不出什么，K 线多一些会更好。',
     made: '这个示例是随机生成的，本来就没有规律。这里就算有圆点落在灰条外，也只是运气。',

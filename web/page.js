@@ -295,7 +295,7 @@ async function showTable(one) {
   $('headline').textContent = !judged ? T.nothing : !final ? T.early : rare ? T.headline(judged, more, less) : T.none;
   const notes = [final || !judged ? '' : fill(T.earlyNote, { n: number(n) }),
                  !final || !judged ? '' : more + less ? T.outside(Math.round(r.as_many), judged, more + less, less, rare) : one.example ? '' : T.insideNote,
-                 one.example ? T.made : '',
+                 one.example ? T.made : final && judged && !rare ? T.enough : '',
                  few && judged ? T.few : ''];
   const box = el('div');
   box.append(...notes.filter(Boolean).map((text) => el('p', '', text)), legend(r.rows, true), el('p', 'dim', T.mirror));
