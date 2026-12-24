@@ -104,9 +104,11 @@ Inside that range: this cannot be told apart from luck.
 
 **50.3%。在见过的数据（样本内）上是 66.5%。** 在没见过的数据（样本外）上，随机行情的范围是 49.7% 到 50.4%。而在完全由抛硬币生成、没有任何规律可学的市场里，模型的样本内准确率照样是 66.5%。
 
-<img src="charts/ai-seen-vs-new.svg" width="480" alt="真实市场：样本内 66.5%，样本外 50.3%。随机行情：66.5% 和 50.0%。">
+<img src="charts/66-percent-right-or-luck.zh-CN.webp" width="800" alt="动图：小型 AI 模型在见过的数据上准确率是 66.5%，在抛硬币生成的随机行情上照样是 66.5%；换成没见过的数据只有 50.3%，落在纯靠运气的范围（49.7% 到 50.4%）之内。">
 
-图中 seen 指样本内，new 指样本外。模型会找出历史上和今天最像的 8 天，按其中多数的走势来判断（K 近邻算法，KNN）。[`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [完整文章（英文）](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
+15 秒，无声，欢迎转发：[下载 MP4](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/raw/media/66-percent-right-or-luck.zh-CN.mp4)。同样的数字也有[静态图](charts/ai-seen-vs-new.svg)（英文，seen 指样本内，new 指样本外）。
+
+模型会找出历史上和今天最像的 8 天，按其中多数的走势来判断（K 近邻算法，KNN）。[`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [完整文章（英文）](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 
 ### 2. RSI、MACD、布林带和均线能判断方向吗？
 
@@ -164,6 +166,16 @@ EUR/USD 2007 至 2010 年的同一批 209 周，上图是真实顺序，下图�
 - **过去的第一名，后来表现平平。** 截至 1998 年，准确率最高的是 RSI(2)，超买/超卖线为 65/35，准确率 51.1%；1999 年以来是 50.2%，在信号满 100 次的 24 组中排第 11。在随机行情里用同样的方法选出第一名，这个第一名后来的准确率，95% 落在 43.3% 到 58.1% 之间。
 - **高胜率可能只是平仓方式造成的。** Larry Connors 的 RSI(2) 规则胜率为 63.6%，放到随机行情里平均也有 63.3%：价格一回到 5 日均线就平仓，结果是赚的次数多、每次赚得少，亏的次数少、每次亏得多。
 - **也有结果在范围之外。** 如果把进入超买超卖区（而不是离开）当作信号，一周后 26 组参数中有 12 组低于范围。加上 200 日均线过滤后，32 种组合（5 天或 20 天后）中有三种在全部年份里高于范围，但没有一种在 1999 年前和 1999 年以来都高于范围。RSI(21) 80/20 的进入信号平均收益是 0.60%，高于随机行情中 30 组里最好的一组（最高 0.33%），但只有 135 次信号。
+
+**RSI 越高，做空就越准吗？从 60 到 85，没有一个数值胜过抛硬币。** RSI(14) 收盘升破 70 共有 1,517 次，一个月（20 个交易日）后汇率更低的占 46.1%，随机行情是 46.4% 到 53.6%。升破 80 有 264 次，之后汇率更低的占 47.7%（随机行情 41.5% 到 59.7%）；升破 85 有 60 次，之后更低的正好一半。这 26 个数值中有五个（包括 70）低于随机行情的范围，但差距不到一个百分点。这不是做多信号：相邻的数值有很多次是重复的，而且只统计 1999 年以来的数据，26 个全部在范围之内。
+
+<img src="charts/rsi-levels-60-to-85.zh-CN.png" width="800" alt="1974 年以来，九个货币对的日线 RSI(14) 收在 60 到 85 各个数值以上之后，过一个月汇率更低的比例：60 是 49%，65 是 48%，70 是 46%，75 是 45%，80 是 48%，85 是 50%。次数从 3,954 降到 60。灰色区域是 1,000 组随机行情中 95% 所在的范围，真实行情的线从未高于它。">
+
+想自己验证某个数值：把 [`your_rule.py`](your_rule.py) 里 `rule()` 的最后三行换成下面这一行，把 70 改成你要测的数值，再运行 `python your_rule.py`：
+
+```python
+    return [(day, -1) for day in range(1, len(price)) if rsi[day - 1] <= 70 < rsi[day]]
+```
 
 [`rsi_settings_count.py`](rsi_settings_count.py) · [完整文章（英文）](https://fibalgo.com/education/best-rsi-settings?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme-zh)
 

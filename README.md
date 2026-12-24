@@ -104,7 +104,9 @@ Inside that range: this cannot be told apart from luck.
 
 **50.3% of the time. On days it had already seen: 66.5%.** On new days, coin-flip markets give 49.7% to 50.4%. And in a market made of coin flips, where there is nothing to learn, the model still scores 66.5% on the days it has seen.
 
-<img src="charts/ai-seen-vs-new.svg" width="480" alt="Real market: 66.5% right on seen days, 50.3% on new ones. Coin-flip market: 66.5% and 50.0%.">
+<img src="charts/66-percent-right-or-luck.webp" width="800" alt="Animation: a small AI model is right 66.5% of the time on days it had already seen, and 66.5% on coin-flip markets too. On new days it is right 50.3% of the time, inside luck’s range of 49.7% to 50.4%.">
+
+15 seconds, no sound. Share it if you like: [the film as MP4](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/raw/media/66-percent-right-or-luck.mp4). The same numbers [as a still chart](charts/ai-seen-vs-new.svg).
 
 The model looks up the 8 past days most like today and follows what most of them did (nearest neighbours). [`ai_seen_vs_new.py`](ai_seen_vs_new.py) · [Full article](https://fibalgo.com/education/ai-trading-indicators-guide?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
@@ -164,6 +166,16 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 - **The best setting of the past was ordinary afterwards.** Up to 1998, RSI(2) with the lines at 65 and 35 came first, right 51.1% of the time. Since 1999 it has been right 50.2% of the time, 11th of the 24 settings with enough signals. In 95% of the coin-flip markets, a winner picked the same way is right 43.3% to 58.1% of the time afterwards.
 - **A high win rate can come from the exit alone.** Larry Connors' RSI(2) rule closes 63.6% of its trades in profit. On coin flips it closes 63.3% on average: getting out as soon as the price crosses its 5-day average makes many small wins and fewer, larger losses.
 - **Some results did leave the range.** Taking the signal when RSI enters the zone instead of leaving it, 12 of the 26 settings were below the range after a week. With a 200-day average as a filter, three of 32 combinations (after 5 or 20 days) were above it over all years, none of them both before and since 1999. RSI(21) 80/20 entries gained 0.60% on average, more than the coin's best of 30 (up to 0.33%), but there were only 135 of them.
+
+**Does waiting for a higher RSI make a better short? No level from 60 to 85 did better than a coin.** RSI(14) closed above 70, coming from 70 or below, 1,517 times. A month (20 trading days) later the rate was lower in 46.1% of those cases. Coin-flip markets give 46.4% to 53.6%. At 80 it was 47.7% of 264 cases (coin: 41.5% to 59.7%), at 85 exactly half of 60. Five of these 26 levels, 70 among them, came out below the coin's range, by less than one percentage point. That is no buy signal: neighbouring levels share many of the same cases, and counted since 1999 only, all 26 are inside the range.
+
+<img src="charts/rsi-levels-60-to-85.png" width="800" alt="How often nine exchange rates were lower a month after daily RSI(14) closed above each level from 60 to 85, since 1974: 49% at 60, 48% at 65, 46% at 70, 45% at 75, 48% at 80 and 50% at 85. The cases fall from 3,954 to 60. A grey band shows where 95% of 1,000 coin-flip markets land. The line never rises above it.">
+
+To check a level yourself, replace the last three lines of `rule()` in [`your_rule.py`](your_rule.py) with this one, put your level in place of 70 and run `python your_rule.py`:
+
+```python
+    return [(day, -1) for day in range(1, len(price)) if rsi[day - 1] <= 70 < rsi[day]]
+```
 
 [`rsi_settings_count.py`](rsi_settings_count.py) · [Full article](https://fibalgo.com/education/best-rsi-settings?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
