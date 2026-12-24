@@ -107,6 +107,7 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 
 - **The best setting of the past was ordinary afterwards.** Up to 1998, RSI(2) with the lines at 65 and 35 came first, right 51.1% of the time. Since 1999 it has been right 50.2% of the time, 11th of the 24 settings with enough signals. In 95% of the coin-flip markets, a winner picked the same way is right 43.3% to 58.1% of the time afterwards.
 - **A high win rate can come from the exit alone.** Larry Connors' RSI(2) rule closes 63.6% of its trades in profit. On coin flips it closes 63.3% on average: getting out as soon as the price crosses its 5-day average makes many small wins and fewer, larger losses.
+- **Some results did leave the range.** Taking the signal when RSI enters the zone instead of leaving it, 12 of the 26 settings were below the range after a week. With a 200-day average as a filter, three of 32 combinations (after 5 or 20 days) were above it over all years, none of them both before and since 1999. RSI(21) 80/20 entries gained 0.60% on average, more than the coin's best of 30 (up to 0.33%), but there were only 135 of them.
 
 [`rsi_settings_count.py`](rsi_settings_count.py) · [Full article](https://fibalgo.com/education/best-rsi-settings?utm_source=github&utm_medium=referral&utm_campaign=technical-analysis-vs-coin-flip&utm_content=readme)
 
@@ -125,7 +126,7 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 
 - **Small edges can hide.** "Can't be told apart from luck" is not "proven useless". Most of these ranges are wide enough to hide an edge of one or two percentage points. For a single chart pattern, even five points or more can hide.
 - **Only currencies, one rate a day.** No stocks, no crypto, nothing within the day, and no highs, lows or volume.
-- **Being right isn't earning money.** Apart from the trend rules in study 2, the numbers above say how often something was right, not what it earned.
+- **Being right isn't earning money.** Apart from the trend rules in study 2 and one RSI result in study 7, the numbers above say how often something was right, not what it earned.
 
 ## Data and licence
 
