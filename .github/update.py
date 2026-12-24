@@ -58,18 +58,24 @@ def drawing(height, title, parts):
 
 
 def calls(zh):
+    '''Many people pass on the picture alone, so it says itself what the dots and bars are.'''
     place = lambda percent: 270 + 30 * (percent - 45)
-    parts = [words(place(p), 15, '%d%%' % p, SOFT, anchor='middle') for p in (46, 50, 54)]
-    parts += [words(648, 15, '次数' if zh else 'Cases', SOFT, anchor='end'), words(720, 15, '准确率' if zh else 'Right', SOFT, anchor='end')]
+    title = '方向猜对了多少次？九种常见判断，1974 年以来的汇率' if zh else 'How often was the direction right? Nine popular calls, exchange rates since 1974'
+    parts = ["<text x='0' y='10' fill='%s' font-weight='700' font-size='17'>%s</text>" % (TEXT, title)]
+    parts += [words(place(p), 49, '%d%%' % p, SOFT, anchor='middle') for p in (46, 50, 54)]
+    parts += [words(648, 49, '次数' if zh else 'Cases', SOFT, anchor='end'), words(720, 49, '准确率' if zh else 'Right', SOFT, anchor='end')]
     for n, (name, right, low, high, cases) in enumerate(CALLS):
-        y = 28 + 31 * n
+        y = 62 + 31 * n
         parts += ["<path d='M0 %dH720' stroke='%s'/>" % (y, LINE), words(0, y + 20.5, name[zh], weight=600),
                   bar(place(low), y + 8.5, place(high) - place(low), 14, BAR),
                   "<path d='M%g %gv14' stroke='%s' stroke-width='1.6'/>" % (place(50), y + 8.5, BACK),
                   "<circle cx='%g' cy='%g' r='6' fill='%s' stroke='%s' stroke-width='1.6'/>" % (place(right), y + 15.5, BLUE, BACK),
                   words(648, y + 20.5, format(cases, ','), anchor='end'), words(720, y + 20.5, '%.1f%%' % right, weight=600, anchor='end')]
-    title = '九种方向判断的准确率，以及硬币市场的范围' if zh else 'How often nine calls about direction were right, next to the range of coin-flip markets'
-    return drawing(28 + 31 * len(CALLS), title, parts)
+    end = 62 + 31 * len(CALLS)
+    parts += ["<path d='M0 %dH720' stroke='%s'/>" % (end, LINE), "<circle cx='7' cy='%d' r='6' fill='%s'/>" % (end + 22, BLUE),
+              words(20, end + 27, '蓝点：真实汇率' if zh else 'Blue dot: real exchange rates', SOFT), bar(260, end + 15, 34, 14, BAR),
+              words(302, end + 27, '灰条：纯靠运气的结果，100 次里有 95 次落在这里' if zh else 'Grey bar: what pure luck gives, 95 times out of 100', SOFT)]
+    return drawing(end + 34, title, parts)
 
 
 def streaks(zh):

@@ -1,13 +1,17 @@
-'''Tries your_rule.py on made-up rates. The first check only fits the RSI example that comes with it.'''
+'''Tries your_rule.py on made-up prices. The first check only fits the RSI example that comes with it.'''
 import math
+import os
 import pathlib
 import random
 import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
 from itertools import accumulate
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import indicator_count
 import your_rule
+from read_candles import read_candles
 
 
 def tomorrow(price):
@@ -33,4 +37,83 @@ your_rule.rule = lambda price: [(day, 1) for day in range(300, 390)]
 assert your_rule.count(0) == (90, 80, 0), 'in a market that only rises, up is always right'
 seen, right, wrong = your_rule.count(1)
 assert seen == 90 and right and wrong, 'a coin must turn some of the days around'
+
+
+# Your own candles
+
+def candles(seed, size=1200, drift=0.0):
+    '''[(open, high, low, close)] with five decimals'''
+    rng, last, out = random.Random(seed), 1.1, []
+    for _ in range(size):
+        walk = [last * math.exp(rng.gauss(0, 0.001))]
+        for _ in range(6):
+            walk.append(walk[-1] * math.exp(rng.gauss(drift / 6, 0.004)))
+        out.append(tuple(round(x, 5) for x in (walk[0], max(walk), min(walk), walk[-1])))
+        last = walk[-1]
+    return out
+
+
+def rows(form, separator=','):
+    return '\n'.join(separator.join([form(t)] + ['%.5f' % x for x in c]) for t, c in zip(hours, made))
+
+
+made = candles(1)
+hours = [datetime(1969, 12, 1, tzinfo=timezone.utc) + timedelta(hours=i) for i in range(len(made))]
+new_york = timezone(timedelta(hours=-5))
+FILES = {
+    'TradingView, UNIX time': ('time,open,high,low,close,Volume,RSI\n' + rows(lambda t: '%d' % t.timestamp()).replace('\n', ',1200,NaN\n') + ',1200,NaN', 'utf-8'),
+    'TradingView, ISO time': ('time,open,high,low,close\n' + rows(lambda t: t.astimezone(new_york).isoformat()), 'utf-8'),
+    'MetaTrader 5': ('<DATE>\t<TIME>\t<OPEN>\t<HIGH>\t<LOW>\t<CLOSE>\n' + rows(lambda t: t.strftime('%Y.%m.%d\t%H:%M:%S'), '\t'), 'utf-16'),
+    'no header, decimal commas': (rows(lambda t: t.strftime('%Y-%m-%d %H:%M'), ';').replace('.', ','), 'utf-8'),
+}
+with tempfile.TemporaryDirectory() as folder:
+    path = os.path.join(folder, 'chart.csv')
+    for name, (text, coding) in FILES.items():
+        with open(path, 'wb') as file:
+            file.write(text.encode(coding))
+        got, bad = read_candles(path)
+        assert got == [(t, *c) for t, c in zip(hours, made)] and not bad, name
+    with open(path, 'w') as file:
+        file.write('time,open,high,low,close\n' + rows(lambda t: t.strftime('%Y-%m-%d %H:%M')) + '\n2026-01-01,1,0.5,2,1\n')
+    assert read_candles(path)[1] == 1, 'a high below its low makes no candle'
+
+
+def market(made):
+    your_rule.prepare({'chart.csv': [(t, c, h, l, o) for t, (o, h, l, c) in enumerate(made)]})
+    return your_rule.MARKET[0][0]
+
+
+sides, moves, turned, _ = market(made)
+same = your_rule.flipped(sides, moves, turned, [1] * len(moves[0]))
+assert all(abs(a - b) <= 2 for one, other in zip(same, sides) for a, b in zip(one, other)), 'a coin that turns nothing must leave the chart alone'
+for seed in range(4):
+    price, high, low, opened = your_rule.flipped(sides, moves, turned, random.Random(seed).choices((-1, 1), k=len(moves[0])))
+    assert all(l <= min(o, c) and max(o, c) <= h for c, h, l, o in zip(price, high, low, opened)), 'a turned candle is still a candle'
+
+
+def breakout(price, high, low):
+    return [(day, 1) for day in range(20, len(price)) if price[day] > max(high[day - 20:day])]
+
+
+def top(price, high, low):
+    '''A rule that finds a high with the four candles after it'''
+    return [(day, -1) for day in range(20, len(price)) if high[day] == max(high[day - 20:day + 5])]
+
+
+assert your_rule.needs(breakout) == 3 and your_rule.needs(lambda price, length=14: []) == 1
+assert not your_rule.peeks(breakout, *sides[:3]) and your_rule.peeks(top, *sides[:3])
+
+your_rule.rule, above = breakout, 0
+for seed in range(12):  # charts that only luck moves, with a strong trend: buying breakouts must not look clever in them
+    market(candles(100 + seed, 900, 0.002))
+    _, right, wrong = your_rule.count(0)
+    luck = sorted(r / (r + w) for _, r, w in map(your_rule.count, range(1, 41)) if r + w)
+    above += right / (right + wrong) > luck[-1]
+assert above <= 3, 'the trend was mistaken for skill in %d of 12 charts' % above
+
+heikin = [(0, *made[0][:3], sum(made[0]) / 4)]
+for t, (o, h, l, c) in enumerate(made[1:], 1):
+    start, end = (heikin[-1][1] + heikin[-1][4]) / 2, (o + h + l + c) / 4
+    heikin.append((t, start, max(h, start, end), min(l, start, end), end))
+assert your_rule.heikin_ashi(heikin) and not your_rule.heikin_ashi([(t, *c) for t, c in enumerate(made)])
 print('All checks passed')

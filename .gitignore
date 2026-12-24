@@ -1,3 +1,4 @@
 fred/
 rates.json
 __pycache__/
+*.csv

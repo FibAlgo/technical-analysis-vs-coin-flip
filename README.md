@@ -4,17 +4,19 @@
 
 [![tests](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml/badge.svg)](https://github.com/FibAlgo/technical-analysis-vs-coin-flip/actions/workflows/tests.yml)
 
-Three results from the Federal Reserve’s daily exchange rates:
+Popular trading ideas, each next to a control group: made-up markets where only luck decides. Three results from the Federal Reserve’s daily exchange rates:
 
-- **A small AI model got 66.5% right on days it had seen, but 50.3% on new days.** On new days in coin-flip markets: 49.7%–50.4%.
-- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). Coin-flip markets: 47.0%–53.2%.
+- **A small AI model got 66.5% right on days it had seen, but 50.3% on new days.** Pure luck gives 49.7% to 50.4% there.
+- **RSI got the direction right 48.6% of the time** after 20 trading days (2,937 signals). With that many signals, pure luck gives 47.0% to 53.2%.
 - **Big moves clustered, but direction didn’t.** After a move in the top 10% of the past 250 days, the next day was also that big 16.6% of the time (shuffled: 10.0%). It went the same way 49.9% of the time.
 
-Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar (17 in study 5), going back to 1974, up to 18 December 2026. Then it repeats the count in 200 to 2,000 markets made by chance. In studies 5 and 6 the order is shuffled, in all others a coin decides the direction of every day. If the real result lies inside the range that chance reaches, it can't be told apart from luck.
+**Have a rule of your own?** [`your_rule.py`](#test-your-own-rule) compares it with luck in the same way, on these rates or on a chart you export from TradingView or MetaTrader 5.
+
+Each Python script here takes one popular idea and counts how often it was right on the Federal Reserve's daily exchange rates: nine currencies against the US dollar, going back to 1974, up to 18 December 2026. Then it runs the same count on 200 to 2,000 made-up markets where only luck decides. If the real result lies inside the range that luck reaches, it can't be told apart from luck.
 
 <img src="charts/overview.svg" width="720" alt="How often nine calls about direction were right, next to the range of coin-flip markets. All nine lie inside the range.">
 
-Blue dot: the real market. Grey bar: where 95% of the coin-flip markets ended up. Indicators and chart patterns are judged 20 trading days after the signal, candlesticks after four weeks, the AI model after four days.
+Indicators and chart patterns are judged 20 trading days after the signal, candlesticks after four weeks, the AI model after four days. The candles are weekly and built from one rate a day. The real highs and lows are missing, so patterns that need a wick aren’t counted.
 
 **None of these nine could be told apart from luck.** The two clearest results outside the range of luck: big days come in groups, and four trend rules earned more than luck allows in 1975–1998, most of it before 1990, but not since.
 
@@ -44,7 +46,34 @@ def rule(price):
             if price[day] > max(price[day - 20:day])]
 ```
 
-It warns you if your rule looks at rates from after the signal.
+It warns you if your rule looks at prices from after the signal.
+
+### On your own chart
+
+1. **Export the candles.**
+   - **TradingView** (Plus plan or higher): choose "Download chart data…" from the dropdown menu above the chart. You get the candles that are loaded, so scroll the chart to the left first if you want more.
+   - **MetaTrader 5** (free): press Ctrl+U, open the Bars tab, choose the symbol and the time frame, click Request, then export the bars.
+2. **Give the file to the script.**
+
+```
+python your_rule.py chart.csv
+```
+
+The same RSI rule on a TradingView file with 3,482 daily candles of OANDA:XAUUSD:
+
+```
+OANDA_XAUUSD, 1D.csv: 3,482 candles from 2008-05-29 to 2021-11-04. The price rose 105.1%.
+103 signals. 20 candles later 53.4% of them were right.
+In 95% of 1,000 coin-flip markets with the same trend the same rule was right 38.0% to 62.1% of the time.
+Inside that range: this cannot be told apart from luck.
+```
+
+- **Gold doubled in that time, and the coin-flip markets keep that trend.** Without it, almost any rule that buys looks clever on a chart that went up. We tried it on 160 made-up charts with a steady rise and nothing else but luck: compared with a plain coin, buying every 20-candle breakout looked better than luck in 67 of them. With the trend kept, in 3 ([`tests/trend_check.py`](tests/trend_check.py)).
+- **Few signals, wide range.** With 103 signals, anything from 38% to 62% can be luck. The script needs at least 300 candles, and 3,000 or more are better. The first 250 only warm up.
+- **Does your rule need highs and lows?** Write `def rule(price, high, low)`.
+- **Several charts are counted together:** `python your_rule.py gold.csv silver.csv`
+- **Use normal candles,** not Heikin Ashi or Renko. Nobody traded at those prices.
+- Your file is only read on your computer.
 
 ## The seven studies
 
@@ -129,7 +158,7 @@ Dot: how often the rule was right. Grey bar: where 95% of the coin-flip markets 
 ## What this can't tell you
 
 - **Small edges can hide.** "Can't be told apart from luck" is not "proven useless". Most of these ranges are wide enough to hide an edge of one or two percentage points. For a single chart pattern, even five points or more can hide.
-- **Only currencies, one rate a day.** No stocks, no crypto, nothing within the day, and no highs, lows or volume.
+- **The seven studies use only currencies, one rate a day.** No stocks, no crypto, nothing within the day, and no highs, lows or volume. For those, [try your own chart](#on-your-own-chart).
 - **Being right isn't earning money.** Apart from the trend rules in study 2 and one RSI result in study 7, the numbers above say how often something was right, not what it earned.
 
 ## Data and licence
